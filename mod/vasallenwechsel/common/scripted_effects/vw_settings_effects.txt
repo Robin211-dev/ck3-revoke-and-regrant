@@ -35,6 +35,14 @@ vw_reset_settings_effect = {
 		limit = { has_game_rule = vw_structure_duke }
 		set_variable = { name = vw_structure value = flag:duke }
 	}
+	else_if = {
+		limit = { has_game_rule = vw_structure_king }
+		set_variable = { name = vw_structure value = flag:king }
+	}
+	else_if = {
+		limit = { has_game_rule = vw_structure_emperor }
+		set_variable = { name = vw_structure value = flag:emperor }
+	}
 	else = { set_variable = { name = vw_structure value = flag:count } }
 
 	if = {
@@ -139,6 +147,14 @@ vw_cycle_structure_effect = {
 	if = {
 		limit = { var:vw_structure = flag:count }
 		set_variable = { name = vw_structure value = flag:duke }
+	}
+	else_if = {
+		limit = { var:vw_structure = flag:duke }
+		set_variable = { name = vw_structure value = flag:king }
+	}
+	else_if = {
+		limit = { var:vw_structure = flag:king }
+		set_variable = { name = vw_structure value = flag:emperor }
 	}
 	else = { set_variable = { name = vw_structure value = flag:count } }
 }

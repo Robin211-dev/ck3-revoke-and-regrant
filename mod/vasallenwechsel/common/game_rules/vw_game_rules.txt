@@ -29,6 +29,8 @@ vw_rule_structure = {
 	default = vw_structure_count
 	vw_structure_count = { }
 	vw_structure_duke = { }
+	vw_structure_king = { }
+	vw_structure_emperor = { }
 }
 
 vw_rule_government = {

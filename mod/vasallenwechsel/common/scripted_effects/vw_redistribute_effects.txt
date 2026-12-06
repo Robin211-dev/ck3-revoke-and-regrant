@@ -325,6 +325,21 @@ vw_distribute_high_title_effect = {
 
 		# Kaskade nach unten
 		if = {
+			# Struktur Herzog/König/Kaiser: Der Inhaber dieser Stufe bekommt alle Pool-Titel darunter.
+			# Ist die gewählte Stufe nicht im Pool, greift dieselbe Regel automatisch auf der
+			# nächstniedrigeren vorhandenen Stufe (die Einstellung selbst bleibt unverändert).
+			limit = { vw_consolidate_here_trigger = yes }
+			scope:vw_title = {
+				every_in_de_jure_hierarchy = {
+					limit = {
+						tier >= tier_county
+						tier < scope:vw_title.tier
+					}
+					vw_mark_target_effect = yes
+				}
+			}
+		}
+		else_if = {
 			limit = { scope:vw_title.tier = tier_empire }
 			vw_mark_seat_effect = { TIER = tier_kingdom }
 			if = {
@@ -351,26 +366,15 @@ vw_distribute_high_title_effect = {
 		}
 		else_if = {
 			limit = { scope:vw_title.tier = tier_duchy }
-			if = {
-				limit = { var:vw_structure = flag:duke }
-				# Herzog bekommt alle Grafschaften seines Herzogtums
-				scope:vw_title = {
-					every_in_de_jure_hierarchy = {
-						limit = { tier = tier_county }
-						vw_mark_target_effect = yes
-					}
-				}
-			}
-			else = {
-				vw_mark_seat_effect = { TIER = tier_county }
-			}
+			vw_mark_seat_effect = { TIER = tier_county }
 		}
 		else_if = {
 			limit = { scope:vw_title.tier = tier_county }
-			# Struktur "Herzog bekommt alle": restliche Pool-Grafschaften desselben Herzogtums
+			# Struktur Herzog/König/Kaiser ohne passenden hohen Titel im Pool (Rückfall):
+			# restliche Pool-Grafschaften desselben de-jure-Herzogtums an denselben Herrscher
 			if = {
 				limit = {
-					var:vw_structure = flag:duke
+					NOT = { var:vw_structure = flag:count }
 					exists = scope:vw_title.duchy
 				}
 				scope:vw_title.duchy = {

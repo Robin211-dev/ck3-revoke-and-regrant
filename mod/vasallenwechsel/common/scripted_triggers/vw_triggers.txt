@@ -234,3 +234,25 @@ vw_steppe_title_trigger = {
 		}
 	}
 }
+
+# Soll der Inhaber von scope:vw_title alle Pool-Titel darunter bekommen? Scope: root.
+# Herzog-Modus: ab Herzogtum; König-Modus: Herzogtum und Königreich; Kaiser-Modus: bis Kaiserreich.
+# Der höchste vorhandene Titel einer Kette wird zuerst vergeben und markiert alles darunter,
+# dadurch ergibt sich der Rückfall auf die nächstniedrigere Stufe automatisch.
+vw_consolidate_here_trigger = {
+	scope:vw_title.tier >= tier_duchy
+	OR = {
+		AND = {
+			var:vw_structure = flag:duke
+			scope:vw_title.tier = tier_duchy
+		}
+		AND = {
+			var:vw_structure = flag:king
+			scope:vw_title.tier <= tier_kingdom
+		}
+		AND = {
+			var:vw_structure = flag:emperor
+			scope:vw_title.tier <= tier_empire
+		}
+	}
+}

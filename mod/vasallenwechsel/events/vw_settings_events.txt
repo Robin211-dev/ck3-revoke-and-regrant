@@ -3,6 +3,7 @@ namespace = vw_settings
 # Einstellungsfenster. Jede Option schaltet einen Wert weiter und öffnet das Fenster erneut.
 vw_settings.0001 = {
 	type = character_event
+	window = vw_settings_event
 	title = vw_settings.0001.t
 	desc = vw_settings.0001.desc
 	theme = realm
@@ -66,6 +67,14 @@ vw_settings.0001 = {
 		name = {
 			trigger = { var:vw_structure = flag:duke }
 			text = vw_settings.opt.structure.duke
+		}
+		name = {
+			trigger = { var:vw_structure = flag:king }
+			text = vw_settings.opt.structure.king
+		}
+		name = {
+			trigger = { var:vw_structure = flag:emperor }
+			text = vw_settings.opt.structure.emperor
 		}
 		vw_cycle_structure_effect = yes
 		trigger_event = vw_settings.0001
