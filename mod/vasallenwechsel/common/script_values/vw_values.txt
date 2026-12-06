@@ -1,0 +1,41 @@
+# VasallenWechsel – Werte
+
+# Bewertung eines Kandidaten für Reichsstabilität. Scope: Kandidat. root = Spieler.
+vw_candidate_score_value = {
+	value = 0
+	add = { value = stewardship multiply = 3 }
+	add = { value = diplomacy multiply = 3 }
+	add = martial
+	add = learning
+	add = intrigue
+	add = { value = opinion(root) multiply = 0.5 }
+	if = {
+		limit = { has_trait = content }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = just }
+		add = 5
+	}
+	if = {
+		limit = { has_trait = diligent }
+		add = 5
+	}
+	if = {
+		limit = { has_trait = honest }
+		add = 5
+	}
+	if = {
+		limit = { age > 60 }
+		add = -20
+	}
+}
+
+# Anzahl gültiger Gefangener (für die Vorschau). Scope: Spieler.
+vw_prisoner_count_value = {
+	value = 0
+	every_prisoner = {
+		limit = { vw_valid_prisoner_trigger = { LIEGE = root } }
+		add = 1
+	}
+}

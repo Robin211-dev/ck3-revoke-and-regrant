@@ -1,0 +1,216 @@
+# VasallenWechsel – Einstellungen
+# Alle Einstellungen liegen als Variablen (Wert = flag:...) am Spieler (root).
+# Startwerte kommen aus den Spielregeln (vw_game_rules.txt).
+
+# Einmalig Startwerte aus den Spielregeln setzen. Scope: Charakter.
+vw_init_settings_effect = {
+	if = {
+		limit = { NOT = { has_variable = vw_initialized } }
+		set_variable = { name = vw_initialized value = yes }
+		vw_reset_settings_effect = yes
+	}
+}
+
+# Alle Einstellungen auf die Spielregel-Werte zurücksetzen. Scope: Charakter.
+vw_reset_settings_effect = {
+	if = {
+		limit = { has_game_rule = vw_revoke_all }
+		set_variable = { name = vw_mode value = flag:all }
+	}
+	else = { set_variable = { name = vw_mode value = flag:justified } }
+
+	if = {
+		limit = { has_game_rule = vw_tyranny_on }
+		set_variable = { name = vw_tyranny value = flag:on }
+	}
+	else = { set_variable = { name = vw_tyranny value = flag:off } }
+
+	if = {
+		limit = { has_game_rule = vw_indirect_on }
+		set_variable = { name = vw_indirect value = flag:on }
+	}
+	else = { set_variable = { name = vw_indirect value = flag:off } }
+
+	if = {
+		limit = { has_game_rule = vw_structure_duke }
+		set_variable = { name = vw_structure value = flag:duke }
+	}
+	else = { set_variable = { name = vw_structure value = flag:count } }
+
+	if = {
+		limit = { has_game_rule = vw_gov_feudal }
+		set_variable = { name = vw_gov value = flag:feudal }
+	}
+	else_if = {
+		limit = { has_game_rule = vw_gov_clan }
+		set_variable = { name = vw_gov value = flag:clan }
+	}
+	else_if = {
+		limit = { has_game_rule = vw_gov_republic }
+		set_variable = { name = vw_gov value = flag:republic }
+	}
+	else_if = {
+		limit = { has_game_rule = vw_gov_theocracy }
+		set_variable = { name = vw_gov value = flag:theocracy }
+	}
+	else = { set_variable = { name = vw_gov value = flag:liege } }
+
+	if = {
+		limit = { has_game_rule = vw_culture_local }
+		set_variable = { name = vw_culture value = flag:local }
+	}
+	else_if = {
+		limit = { has_game_rule = vw_culture_mixed }
+		set_variable = { name = vw_culture value = flag:mixed }
+	}
+	else_if = {
+		limit = { has_game_rule = vw_culture_foreign }
+		set_variable = { name = vw_culture value = flag:foreign }
+	}
+	else = { set_variable = { name = vw_culture value = flag:own } }
+
+	if = {
+		limit = { has_game_rule = vw_faith_local }
+		set_variable = { name = vw_faith value = flag:local }
+	}
+	else_if = {
+		limit = { has_game_rule = vw_faith_foreign }
+		set_variable = { name = vw_faith value = flag:foreign }
+	}
+	else = { set_variable = { name = vw_faith value = flag:own } }
+
+	if = {
+		limit = { has_game_rule = vw_cand_family_off }
+		set_variable = { name = vw_family value = flag:off }
+	}
+	else = { set_variable = { name = vw_family value = flag:on } }
+
+	if = {
+		limit = { has_game_rule = vw_cand_branch_off }
+		set_variable = { name = vw_branch value = flag:off }
+	}
+	else = { set_variable = { name = vw_branch value = flag:on } }
+
+	if = {
+		limit = { has_game_rule = vw_cand_unrelated_off }
+		set_variable = { name = vw_unrelated value = flag:off }
+	}
+	else = { set_variable = { name = vw_unrelated value = flag:on } }
+
+	if = {
+		limit = { has_game_rule = vw_source_new }
+		set_variable = { name = vw_source value = flag:new }
+	}
+	else = { set_variable = { name = vw_source value = flag:existing } }
+
+	if = {
+		limit = { has_game_rule = vw_batch_5 }
+		set_variable = { name = vw_batch value = flag:b5 }
+	}
+	else_if = {
+		limit = { has_game_rule = vw_batch_25 }
+		set_variable = { name = vw_batch value = flag:b25 }
+	}
+	else_if = {
+		limit = { has_game_rule = vw_batch_50 }
+		set_variable = { name = vw_batch value = flag:b50 }
+	}
+	else = { set_variable = { name = vw_batch value = flag:b10 } }
+}
+
+# Hilfseffekt: Ein/Aus-Schalter umlegen. $VAR$ = Variablenname.
+vw_toggle_on_off_effect = {
+	if = {
+		limit = { var:$VAR$ = flag:on }
+		set_variable = { name = $VAR$ value = flag:off }
+	}
+	else = { set_variable = { name = $VAR$ value = flag:on } }
+}
+
+vw_cycle_mode_effect = {
+	if = {
+		limit = { var:vw_mode = flag:justified }
+		set_variable = { name = vw_mode value = flag:all }
+	}
+	else = { set_variable = { name = vw_mode value = flag:justified } }
+}
+
+vw_cycle_structure_effect = {
+	if = {
+		limit = { var:vw_structure = flag:count }
+		set_variable = { name = vw_structure value = flag:duke }
+	}
+	else = { set_variable = { name = vw_structure value = flag:count } }
+}
+
+vw_cycle_government_effect = {
+	if = {
+		limit = { var:vw_gov = flag:liege }
+		set_variable = { name = vw_gov value = flag:feudal }
+	}
+	else_if = {
+		limit = { var:vw_gov = flag:feudal }
+		set_variable = { name = vw_gov value = flag:clan }
+	}
+	else_if = {
+		limit = { var:vw_gov = flag:clan }
+		set_variable = { name = vw_gov value = flag:republic }
+	}
+	else_if = {
+		limit = { var:vw_gov = flag:republic }
+		set_variable = { name = vw_gov value = flag:theocracy }
+	}
+	else = { set_variable = { name = vw_gov value = flag:liege } }
+}
+
+vw_cycle_culture_effect = {
+	if = {
+		limit = { var:vw_culture = flag:own }
+		set_variable = { name = vw_culture value = flag:local }
+	}
+	else_if = {
+		limit = { var:vw_culture = flag:local }
+		set_variable = { name = vw_culture value = flag:mixed }
+	}
+	else_if = {
+		limit = { var:vw_culture = flag:mixed }
+		set_variable = { name = vw_culture value = flag:foreign }
+	}
+	else = { set_variable = { name = vw_culture value = flag:own } }
+}
+
+vw_cycle_faith_effect = {
+	if = {
+		limit = { var:vw_faith = flag:own }
+		set_variable = { name = vw_faith value = flag:local }
+	}
+	else_if = {
+		limit = { var:vw_faith = flag:local }
+		set_variable = { name = vw_faith value = flag:foreign }
+	}
+	else = { set_variable = { name = vw_faith value = flag:own } }
+}
+
+vw_cycle_source_effect = {
+	if = {
+		limit = { var:vw_source = flag:existing }
+		set_variable = { name = vw_source value = flag:new }
+	}
+	else = { set_variable = { name = vw_source value = flag:existing } }
+}
+
+vw_cycle_batch_effect = {
+	if = {
+		limit = { var:vw_batch = flag:b5 }
+		set_variable = { name = vw_batch value = flag:b10 }
+	}
+	else_if = {
+		limit = { var:vw_batch = flag:b10 }
+		set_variable = { name = vw_batch value = flag:b25 }
+	}
+	else_if = {
+		limit = { var:vw_batch = flag:b25 }
+		set_variable = { name = vw_batch value = flag:b50 }
+	}
+	else = { set_variable = { name = vw_batch value = flag:b5 } }
+}

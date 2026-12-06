@@ -1,0 +1,33 @@
+# VasallenWechsel – Vorlage für neu erschaffene Herrscher (keine riskanten Eigenschaften)
+vw_ruler_template = {
+	age = { 22 40 }
+	random_traits = no
+	diplomacy = { min_template_decent_skill max_template_high_skill }
+	stewardship = { min_template_decent_skill max_template_high_skill }
+	martial = { min_template_average_skill max_template_decent_skill }
+	intrigue = { min_template_low_skill max_template_average_skill }
+	learning = { min_template_average_skill max_template_decent_skill }
+	prowess = { min_template_low_skill max_template_average_skill }
+	random_traits_list = {
+		count = 1
+		education_stewardship_2 = {}
+		education_stewardship_3 = {}
+		education_diplomacy_2 = {}
+		education_diplomacy_3 = {}
+	}
+	random_traits_list = {
+		count = 3
+		diligent = {}
+		just = {}
+		temperate = {}
+		patient = {}
+		calm = {}
+		honest = {}
+		humble = {}
+		generous = {}
+		gregarious = {}
+		content = {}
+		compassionate = {}
+		brave = {}
+	}
+}

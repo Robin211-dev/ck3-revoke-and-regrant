@@ -1,0 +1,75 @@
+# VasallenWechsel – Entscheidungen
+
+vw_decision_settings = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+	}
+	desc = vw_decision_settings_desc
+	selection_tooltip = vw_decision_settings_tooltip
+	ai_check_interval = 0
+
+	is_shown = {
+		is_ai = no
+		is_landed = yes
+	}
+
+	effect = {
+		vw_init_settings_effect = yes
+		trigger_event = vw_settings.0001
+	}
+
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+vw_decision_revoke_prisoners = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+	}
+	desc = vw_decision_revoke_prisoners_desc
+	selection_tooltip = vw_decision_revoke_prisoners_tooltip
+	ai_check_interval = 120
+
+	is_shown = {
+		vw_can_use_mod_trigger = yes
+	}
+
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = vw_not_running_tt
+			NOT = { has_variable = vw_running }
+		}
+		custom_tooltip = {
+			text = vw_has_prisoners_tt
+			any_prisoner = {
+				vw_valid_prisoner_trigger = { LIEGE = root }
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = vw_decision_revoke_prisoners_effect_tt
+		hidden_effect = {
+			vw_init_settings_effect = yes
+			set_variable = { name = vw_running value = yes }
+			set_variable = { name = vw_stat_titles value = 0 }
+			set_variable = { name = vw_stat_prisoners value = 0 }
+			set_variable = { name = vw_stat_rulers value = 0 }
+			clear_variable_list = vw_pool
+			clear_variable_list = vw_new_rulers
+			vw_build_queue_effect = yes
+			trigger_event = vw.0100
+		}
+	}
+
+	ai_potential = {
+		has_game_rule = vw_ai_on
+	}
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 50
+			has_game_rule = vw_ai_on
+		}
+	}
+}

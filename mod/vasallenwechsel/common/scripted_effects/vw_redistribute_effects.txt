@@ -1,0 +1,573 @@
+# VasallenWechsel – Neuvergabe (M3)
+# root = Spieler. Titel im Pool tragen die Variable vw_in_pool und stehen in root.var-Liste vw_pool.
+# vw_target_holder an einem Titel = Charakter, der diesen Titel bekommen soll (Kaskade).
+
+# Vergabe-Provinz bestimmen. Scope: Titel. Ergebnis: scope:vw_loc_province
+vw_set_loc_province_effect = {
+	if = {
+		limit = { tier = tier_barony }
+		title_province = { save_scope_as = vw_loc_province }
+	}
+	else = {
+		title_capital_county.title_province = { save_scope_as = vw_loc_province }
+	}
+}
+
+# Kultur für einen neuen Charakter wählen. Scope: root. Ergebnis: scope:vw_new_culture
+vw_pick_culture_effect = {
+	if = {
+		limit = { var:vw_culture = flag:local }
+		scope:vw_loc_province.culture = { save_scope_as = vw_new_culture }
+	}
+	else_if = {
+		limit = { var:vw_culture = flag:mixed }
+		random_list = {
+			50 = { culture = { save_scope_as = vw_new_culture } }
+			50 = { scope:vw_loc_province.culture = { save_scope_as = vw_new_culture } }
+		}
+	}
+	else_if = {
+		limit = { var:vw_culture = flag:foreign }
+		random_realm_county = {
+			limit = {
+				NOR = {
+					culture = root.culture
+					culture = scope:vw_loc_province.culture
+				}
+			}
+			culture = { save_scope_as = vw_new_culture }
+		}
+		if = {
+			limit = { NOT = { exists = scope:vw_new_culture } }
+			scope:vw_loc_province.culture = { save_scope_as = vw_new_culture }
+		}
+	}
+	else = {
+		culture = { save_scope_as = vw_new_culture }
+	}
+}
+
+# Religion für einen neuen Charakter wählen. Scope: root. Ergebnis: scope:vw_new_faith
+vw_pick_faith_effect = {
+	if = {
+		limit = { var:vw_faith = flag:local }
+		scope:vw_loc_province.faith = { save_scope_as = vw_new_faith }
+	}
+	else_if = {
+		limit = { var:vw_faith = flag:foreign }
+		random_realm_county = {
+			limit = {
+				NOR = {
+					faith = root.faith
+					faith = scope:vw_loc_province.faith
+				}
+			}
+			faith = { save_scope_as = vw_new_faith }
+		}
+		if = {
+			limit = { NOT = { exists = scope:vw_new_faith } }
+			scope:vw_loc_province.faith = { save_scope_as = vw_new_faith }
+		}
+	}
+	else = {
+		faith = { save_scope_as = vw_new_faith }
+	}
+}
+
+# Neuen Charakter erschaffen. Scope: root. $GENDER$ = Wert für gender_female_chance.
+# Ergebnis: scope:vw_ruler
+vw_create_ruler_effect = {
+	vw_pick_culture_effect = yes
+	vw_pick_faith_effect = yes
+	# Verwandtschaft nach Einstellung (zufällig unter den erlaubten)
+	set_variable = { name = vw_kin value = flag:unrelated }
+	if = {
+		limit = {
+			OR = {
+				var:vw_family = flag:on
+				var:vw_branch = flag:on
+				var:vw_unrelated = flag:on
+			}
+		}
+		random_list = {
+			10 = {
+				trigger = {
+					var:vw_family = flag:on
+					exists = house
+				}
+				set_variable = { name = vw_kin value = flag:family }
+			}
+			10 = {
+				trigger = {
+					var:vw_branch = flag:on
+					exists = dynasty
+					dynasty = {
+						any_dynasty_member = {
+							exists = house
+							NOT = { house = root.house }
+						}
+					}
+				}
+				set_variable = { name = vw_kin value = flag:branch }
+			}
+			10 = {
+				trigger = { var:vw_unrelated = flag:on }
+				set_variable = { name = vw_kin value = flag:unrelated }
+			}
+		}
+	}
+	if = {
+		limit = { var:vw_kin = flag:family }
+		create_character = {
+			template = vw_ruler_template
+			location = scope:vw_loc_province
+			culture = scope:vw_new_culture
+			faith = scope:vw_new_faith
+			gender_female_chance = $GENDER$
+			dynasty_house = root.house
+			employer = root
+			save_scope_as = vw_ruler
+		}
+	}
+	else_if = {
+		limit = { var:vw_kin = flag:branch }
+		dynasty = {
+			random_dynasty_member = {
+				limit = {
+					exists = house
+					NOT = { house = root.house }
+				}
+				house = { save_scope_as = vw_branch_house }
+			}
+		}
+		create_character = {
+			template = vw_ruler_template
+			location = scope:vw_loc_province
+			culture = scope:vw_new_culture
+			faith = scope:vw_new_faith
+			gender_female_chance = $GENDER$
+			dynasty_house = scope:vw_branch_house
+			employer = root
+			save_scope_as = vw_ruler
+		}
+	}
+	else = {
+		create_character = {
+			template = vw_ruler_template
+			location = scope:vw_loc_province
+			culture = scope:vw_new_culture
+			faith = scope:vw_new_faith
+			gender_female_chance = $GENDER$
+			dynasty = generate
+			employer = root
+			save_scope_as = vw_ruler
+		}
+	}
+	remove_variable = vw_kin
+}
+
+# Neuen Herrscher für scope:vw_title finden oder erschaffen. Scope: root.
+# Bestehende Landlose (Hof des Spielers, dann Gäste/Pool in der Provinz) werden bevorzugt,
+# wenn die Einstellung "bestehende" aktiv ist. Ergebnis: scope:vw_ruler
+vw_get_ruler_effect = {
+	if = {
+		limit = { var:vw_source = flag:existing }
+		ordered_courtier = {
+			max = 1
+			limit = { vw_candidate_trigger = yes }
+			order_by = vw_candidate_score_value
+			save_scope_as = vw_ruler
+		}
+		if = {
+			limit = { NOT = { exists = scope:vw_ruler } }
+			ordered_pool_character = {
+				max = 1
+				province = scope:vw_loc_province
+				limit = { vw_candidate_trigger = yes }
+				order_by = vw_candidate_score_value
+				save_scope_as = vw_ruler
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:vw_ruler } }
+		vw_create_ruler_effect = { GENDER = root_faith_dominant_gender_female_chance }
+	}
+}
+
+# Bürgermeister (Stadt) oder Bischof (Tempel) erschaffen. Scope: root.
+vw_get_mayor_effect = {
+	vw_create_ruler_effect = { GENDER = root_faith_dominant_gender_female_chance }
+}
+vw_get_bishop_effect = {
+	vw_create_ruler_effect = { GENDER = root_faith_clergy_gender_female_chance }
+}
+
+# Neuen Herrscher registrieren. Scope: root. scope:vw_ruler muss existieren.
+vw_register_ruler_effect = {
+	scope:vw_ruler = {
+		if = {
+			limit = { NOT = { has_variable = vw_new_ruler } }
+			set_variable = { name = vw_new_ruler value = yes }
+			root = {
+				add_to_variable_list = { name = vw_new_rulers target = scope:vw_ruler }
+				change_variable = { name = vw_stat_rulers add = 1 }
+			}
+		}
+	}
+}
+
+# Titel scope:vw_title an scope:vw_ruler geben. Scope: root.
+vw_grant_title_effect = {
+	create_title_and_vassal_change = {
+		type = granted
+		save_scope_as = vw_grant_change
+		add_claim_on_loss = no
+	}
+	scope:vw_title = {
+		change_title_holder = {
+			holder = scope:vw_ruler
+			change = scope:vw_grant_change
+		}
+	}
+	resolve_title_and_vassal_change = scope:vw_grant_change
+	scope:vw_title = {
+		remove_variable = vw_in_pool
+		remove_variable = vw_target_holder
+	}
+	remove_list_variable = { name = vw_pool target = scope:vw_title }
+}
+
+# Titel bleibt beim Spieler (keine passende Vergabe möglich). Scope: root.
+vw_keep_title_effect = {
+	scope:vw_title = {
+		remove_variable = vw_in_pool
+		remove_variable = vw_target_holder
+	}
+	remove_list_variable = { name = vw_pool target = scope:vw_title }
+}
+
+# Ziel-Inhaber auf einen Pool-Titel setzen, falls noch keiner. Scope: Titel.
+vw_mark_target_effect = {
+	if = {
+		limit = {
+			has_variable = vw_in_pool
+			NOT = { has_variable = vw_target_holder }
+		}
+		set_variable = { name = vw_target_holder value = scope:vw_ruler }
+	}
+}
+
+# Sitz für einen hohen Titel festlegen (Kaskade nach de-jure-Hauptstadt).
+# Scope: root. scope:vw_title = hoher Titel, scope:vw_ruler = neuer Inhaber.
+# $TIER$ = Stufe des Sitzes (eine Stufe tiefer).
+vw_mark_seat_effect = {
+	scope:vw_title = {
+		ordered_in_de_jure_hierarchy = {
+			max = 1
+			limit = {
+				tier = $TIER$
+				has_variable = vw_in_pool
+				NOT = { has_variable = vw_target_holder }
+				OR = {
+					tier = tier_county
+					vw_has_pool_title_below_trigger = { TIER = tier_county }
+				}
+			}
+			order_by = {
+				value = 0
+				if = {
+					limit = { is_de_jure_liege_or_above_target = scope:vw_title.title_capital_county }
+					add = 100
+				}
+				if = {
+					limit = { this = scope:vw_title.title_capital_county }
+					add = 100
+				}
+			}
+			vw_mark_target_effect = yes
+		}
+	}
+}
+
+# Einen Pool-Titel ab Grafschaft aufwärts vergeben. Scope: root. scope:vw_title gesetzt.
+vw_distribute_high_title_effect = {
+	scope:vw_title = { vw_set_loc_province_effect = yes }
+	# Inhaber bestimmen
+	if = {
+		limit = {
+			scope:vw_title = { has_variable = vw_target_holder }
+			scope:vw_title.var:vw_target_holder = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		scope:vw_title.var:vw_target_holder = { save_scope_as = vw_ruler }
+	}
+	else_if = {
+		# Hohe Titel brauchen mindestens eine Grafschaft aus dem Pool darunter
+		limit = {
+			scope:vw_title = {
+				tier > tier_county
+				NOT = { vw_has_pool_title_below_trigger = { TIER = tier_county } }
+			}
+		}
+		vw_keep_title_effect = yes
+	}
+	else = {
+		vw_get_ruler_effect = yes
+	}
+
+	if = {
+		limit = { exists = scope:vw_ruler }
+		vw_register_ruler_effect = yes
+		vw_grant_title_effect = yes
+
+		# Kaskade nach unten
+		if = {
+			limit = { scope:vw_title.tier = tier_empire }
+			vw_mark_seat_effect = { TIER = tier_kingdom }
+			if = {
+				limit = { NOT = { vw_ruler_has_seat_trigger = { TIER = tier_kingdom } } }
+				vw_mark_seat_effect = { TIER = tier_duchy }
+			}
+			if = {
+				limit = {
+					NOR = {
+						vw_ruler_has_seat_trigger = { TIER = tier_kingdom }
+						vw_ruler_has_seat_trigger = { TIER = tier_duchy }
+					}
+				}
+				vw_mark_seat_effect = { TIER = tier_county }
+			}
+		}
+		else_if = {
+			limit = { scope:vw_title.tier = tier_kingdom }
+			vw_mark_seat_effect = { TIER = tier_duchy }
+			if = {
+				limit = { NOT = { vw_ruler_has_seat_trigger = { TIER = tier_duchy } } }
+				vw_mark_seat_effect = { TIER = tier_county }
+			}
+		}
+		else_if = {
+			limit = { scope:vw_title.tier = tier_duchy }
+			if = {
+				limit = { var:vw_structure = flag:duke }
+				# Herzog bekommt alle Grafschaften seines Herzogtums
+				scope:vw_title = {
+					every_in_de_jure_hierarchy = {
+						limit = { tier = tier_county }
+						vw_mark_target_effect = yes
+					}
+				}
+			}
+			else = {
+				vw_mark_seat_effect = { TIER = tier_county }
+			}
+		}
+		else_if = {
+			limit = { scope:vw_title.tier = tier_county }
+			# Struktur "Herzog bekommt alle": restliche Pool-Grafschaften desselben Herzogtums
+			if = {
+				limit = {
+					var:vw_structure = flag:duke
+					exists = scope:vw_title.duchy
+				}
+				scope:vw_title.duchy = {
+					every_in_de_jure_hierarchy = {
+						limit = { tier = tier_county }
+						vw_mark_target_effect = yes
+					}
+				}
+			}
+			# Graf bekommt Hauptstadt-Baronie und Burg-Baronien der Grafschaft
+			scope:vw_title = {
+				every_in_de_jure_hierarchy = {
+					limit = {
+						tier = tier_barony
+						OR = {
+							this = scope:vw_title.title_province.barony
+							title_province = { has_holding_type = castle_holding }
+						}
+					}
+					vw_mark_target_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# Eine Pool-Baronie vergeben. Scope: root. scope:vw_title gesetzt.
+vw_distribute_barony_effect = {
+	scope:vw_title = { vw_set_loc_province_effect = yes }
+	if = {
+		limit = {
+			scope:vw_title = { has_variable = vw_target_holder }
+			scope:vw_title.var:vw_target_holder = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		scope:vw_title.var:vw_target_holder = { save_scope_as = vw_ruler }
+	}
+	else_if = {
+		limit = { scope:vw_title.title_province = { has_holding_type = city_holding } }
+		vw_get_mayor_effect = yes
+	}
+	else_if = {
+		limit = { scope:vw_title.title_province = { has_holding_type = church_holding } }
+		vw_get_bishop_effect = yes
+	}
+	else_if = {
+		# Burg: an den neuen Grafen, falls vorhanden
+		limit = {
+			scope:vw_title.title_province.county.holder ?= {
+				has_variable = vw_new_ruler
+			}
+		}
+		scope:vw_title.title_province.county.holder = { save_scope_as = vw_ruler }
+	}
+	else_if = {
+		limit = { scope:vw_title.title_province = { has_holding_type = castle_holding } }
+		vw_get_ruler_effect = yes
+	}
+	else = {
+		# Andere Holding-Arten (Stamm, Nomade, ...) bleiben beim Spieler
+		vw_keep_title_effect = yes
+	}
+	if = {
+		limit = { exists = scope:vw_ruler }
+		vw_register_ruler_effect = yes
+		vw_grant_title_effect = yes
+	}
+}
+
+# Alle Pool-Titel einer Stufe abarbeiten. Scope: root. $TIER$ = Stufe.
+vw_distribute_tier_effect = {
+	every_in_list = {
+		variable = vw_pool
+		limit = { tier = $TIER$ }
+		add_to_temporary_list = vw_tier_list
+	}
+	every_in_list = {
+		list = vw_tier_list
+		save_scope_as = vw_title
+		root = {
+			if = {
+				limit = { scope:vw_title.holder ?= root }
+				if = {
+					limit = { scope:vw_title.tier = tier_barony }
+					vw_distribute_barony_effect = yes
+				}
+				else = {
+					vw_distribute_high_title_effect = yes
+				}
+			}
+			else = {
+				# Spieler hat den Titel inzwischen selbst vergeben
+				vw_keep_title_effect = yes
+			}
+		}
+		clear_saved_scope = vw_ruler
+		clear_saved_scope = vw_new_culture
+		clear_saved_scope = vw_new_faith
+		clear_saved_scope = vw_branch_house
+	}
+}
+
+# Regierungsform nach Einstellung (nur wenn zur Haupt-Holding passend). Scope: neuer Herrscher.
+vw_apply_government_effect = {
+	if = {
+		limit = { capital_province ?= { has_holding_type = city_holding } }
+		if = {
+			limit = { NOT = { government_has_flag = government_is_republic } }
+			change_government = republic_government
+		}
+	}
+	else_if = {
+		limit = { capital_province ?= { has_holding_type = church_holding } }
+		if = {
+			limit = { NOT = { government_has_flag = government_is_theocracy } }
+			change_government = theocracy_government
+		}
+	}
+	else_if = {
+		limit = { capital_province ?= { has_holding_type = castle_holding } }
+		if = {
+			limit = {
+				root.var:vw_gov = flag:feudal
+				NOT = { has_government = feudal_government }
+			}
+			change_government = feudal_government
+		}
+		else_if = {
+			limit = {
+				root.var:vw_gov = flag:clan
+				NOT = { has_government = clan_government }
+			}
+			change_government = clan_government
+		}
+	}
+}
+
+# Lehnsverhältnisse ordnen: Neue Herrscher werden Vasallen des neuen Inhabers
+# ihres de-jure-Lehnsherrn-Titels. Scope: root.
+vw_fix_lieges_effect = {
+	every_in_list = {
+		variable = vw_new_rulers
+		limit = {
+			is_alive = yes
+			is_landed = yes
+			exists = primary_title.de_jure_liege.holder
+		}
+		save_scope_as = vw_vassal
+		primary_title.de_jure_liege.holder = { save_scope_as = vw_new_liege }
+		if = {
+			limit = {
+				NOT = { scope:vw_new_liege = scope:vw_vassal }
+				scope:vw_new_liege = {
+					has_variable = vw_new_ruler
+					is_alive = yes
+					is_vassal_of = root
+					NOT = { target_is_liege_or_above = scope:vw_vassal }
+				}
+				scope:vw_vassal.liege ?= root
+			}
+			create_title_and_vassal_change = {
+				type = granted
+				save_scope_as = vw_liege_change
+				add_claim_on_loss = no
+			}
+			scope:vw_vassal = {
+				change_liege = {
+					liege = scope:vw_new_liege
+					change = scope:vw_liege_change
+				}
+			}
+			resolve_title_and_vassal_change = scope:vw_liege_change
+		}
+	}
+}
+
+# Abschluss: Regierungsformen setzen, aufräumen. Scope: root.
+vw_finish_effect = {
+	every_in_list = {
+		variable = vw_new_rulers
+		limit = { is_alive = yes is_landed = yes }
+		vw_apply_government_effect = yes
+	}
+	# Rest im Pool (z. B. wenn Vergabe nicht möglich) bleibt beim Spieler
+	every_in_list = {
+		variable = vw_pool
+		remove_variable = vw_in_pool
+		remove_variable = vw_target_holder
+	}
+	clear_variable_list = vw_pool
+	every_in_list = {
+		variable = vw_new_rulers
+		remove_variable = vw_new_ruler
+	}
+	clear_variable_list = vw_new_rulers
+	remove_variable = vw_running
+	remove_variable = vw_phase
+}

@@ -1,0 +1,229 @@
+namespace = vw_settings
+
+# Einstellungsfenster. Jede Option schaltet einen Wert weiter und öffnet das Fenster erneut.
+vw_settings.0001 = {
+	type = character_event
+	title = vw_settings.0001.t
+	desc = vw_settings.0001.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+
+	immediate = {
+		vw_init_settings_effect = yes
+	}
+
+	# Entzugsmodus
+	option = {
+		name = {
+			trigger = { var:vw_mode = flag:justified }
+			text = vw_settings.opt.mode.justified
+		}
+		name = {
+			trigger = { var:vw_mode = flag:all }
+			text = vw_settings.opt.mode.all
+		}
+		vw_cycle_mode_effect = yes
+		trigger_event = vw_settings.0001
+	}
+
+	# Tyrannei
+	option = {
+		name = {
+			trigger = { var:vw_tyranny = flag:off }
+			text = vw_settings.opt.tyranny.off
+		}
+		name = {
+			trigger = { var:vw_tyranny = flag:on }
+			text = vw_settings.opt.tyranny.on
+		}
+		vw_toggle_on_off_effect = { VAR = vw_tyranny }
+		trigger_event = vw_settings.0001
+	}
+
+	# Indirekte Vasallen
+	option = {
+		name = {
+			trigger = { var:vw_indirect = flag:off }
+			text = vw_settings.opt.indirect.off
+		}
+		name = {
+			trigger = { var:vw_indirect = flag:on }
+			text = vw_settings.opt.indirect.on
+		}
+		vw_toggle_on_off_effect = { VAR = vw_indirect }
+		trigger_event = vw_settings.0001
+	}
+
+	# Struktur
+	option = {
+		name = {
+			trigger = { var:vw_structure = flag:count }
+			text = vw_settings.opt.structure.count
+		}
+		name = {
+			trigger = { var:vw_structure = flag:duke }
+			text = vw_settings.opt.structure.duke
+		}
+		vw_cycle_structure_effect = yes
+		trigger_event = vw_settings.0001
+	}
+
+	# Regierungsform
+	option = {
+		name = {
+			trigger = { var:vw_gov = flag:liege }
+			text = vw_settings.opt.gov.liege
+		}
+		name = {
+			trigger = { var:vw_gov = flag:feudal }
+			text = vw_settings.opt.gov.feudal
+		}
+		name = {
+			trigger = { var:vw_gov = flag:clan }
+			text = vw_settings.opt.gov.clan
+		}
+		name = {
+			trigger = { var:vw_gov = flag:republic }
+			text = vw_settings.opt.gov.republic
+		}
+		name = {
+			trigger = { var:vw_gov = flag:theocracy }
+			text = vw_settings.opt.gov.theocracy
+		}
+		vw_cycle_government_effect = yes
+		trigger_event = vw_settings.0001
+	}
+
+	# Kultur
+	option = {
+		name = {
+			trigger = { var:vw_culture = flag:own }
+			text = vw_settings.opt.culture.own
+		}
+		name = {
+			trigger = { var:vw_culture = flag:local }
+			text = vw_settings.opt.culture.local
+		}
+		name = {
+			trigger = { var:vw_culture = flag:mixed }
+			text = vw_settings.opt.culture.mixed
+		}
+		name = {
+			trigger = { var:vw_culture = flag:foreign }
+			text = vw_settings.opt.culture.foreign
+		}
+		vw_cycle_culture_effect = yes
+		trigger_event = vw_settings.0001
+	}
+
+	# Religion
+	option = {
+		name = {
+			trigger = { var:vw_faith = flag:own }
+			text = vw_settings.opt.faith.own
+		}
+		name = {
+			trigger = { var:vw_faith = flag:local }
+			text = vw_settings.opt.faith.local
+		}
+		name = {
+			trigger = { var:vw_faith = flag:foreign }
+			text = vw_settings.opt.faith.foreign
+		}
+		vw_cycle_faith_effect = yes
+		trigger_event = vw_settings.0001
+	}
+
+	# Kandidaten: eigene Familie
+	option = {
+		name = {
+			trigger = { var:vw_family = flag:on }
+			text = vw_settings.opt.family.on
+		}
+		name = {
+			trigger = { var:vw_family = flag:off }
+			text = vw_settings.opt.family.off
+		}
+		vw_toggle_on_off_effect = { VAR = vw_family }
+		trigger_event = vw_settings.0001
+	}
+
+	# Kandidaten: Zweige der Dynastie
+	option = {
+		name = {
+			trigger = { var:vw_branch = flag:on }
+			text = vw_settings.opt.branch.on
+		}
+		name = {
+			trigger = { var:vw_branch = flag:off }
+			text = vw_settings.opt.branch.off
+		}
+		vw_toggle_on_off_effect = { VAR = vw_branch }
+		trigger_event = vw_settings.0001
+	}
+
+	# Kandidaten: nicht verwandt
+	option = {
+		name = {
+			trigger = { var:vw_unrelated = flag:on }
+			text = vw_settings.opt.unrelated.on
+		}
+		name = {
+			trigger = { var:vw_unrelated = flag:off }
+			text = vw_settings.opt.unrelated.off
+		}
+		vw_toggle_on_off_effect = { VAR = vw_unrelated }
+		trigger_event = vw_settings.0001
+	}
+
+	# Kandidaten: Herkunft
+	option = {
+		name = {
+			trigger = { var:vw_source = flag:existing }
+			text = vw_settings.opt.source.existing
+		}
+		name = {
+			trigger = { var:vw_source = flag:new }
+			text = vw_settings.opt.source.new
+		}
+		vw_cycle_source_effect = yes
+		trigger_event = vw_settings.0001
+	}
+
+	# Paketgröße
+	option = {
+		name = {
+			trigger = { var:vw_batch = flag:b5 }
+			text = vw_settings.opt.batch.b5
+		}
+		name = {
+			trigger = { var:vw_batch = flag:b10 }
+			text = vw_settings.opt.batch.b10
+		}
+		name = {
+			trigger = { var:vw_batch = flag:b25 }
+			text = vw_settings.opt.batch.b25
+		}
+		name = {
+			trigger = { var:vw_batch = flag:b50 }
+			text = vw_settings.opt.batch.b50
+		}
+		vw_cycle_batch_effect = yes
+		trigger_event = vw_settings.0001
+	}
+
+	# Auf Spielregeln zurücksetzen
+	option = {
+		name = vw_settings.opt.reset
+		vw_reset_settings_effect = yes
+		trigger_event = vw_settings.0001
+	}
+
+	# Fertig
+	option = {
+		name = vw_settings.opt.done
+	}
+}

@@ -1,0 +1,236 @@
+# VasallenWechsel – Trigger
+
+# Darf dieser Charakter die Mod-Entscheidungen nutzen? Scope: Charakter.
+vw_can_use_mod_trigger = {
+	is_landed = yes
+	OR = {
+		is_ai = no
+		has_game_rule = vw_ai_on
+	}
+}
+
+# Kann dieser Titel entzogen werden? Scope: Titel.
+# Angelehnt an revoke_title_interaction (can_be_picked_title + has_valid_target).
+vw_revocable_title_trigger = {
+	is_landless_type_title = no
+	title_revocation_standard_can_pick_title_trigger = yes
+	is_leased_out = no
+	NOR = {
+		is_noble_family_title = yes
+		is_nomad_title = yes
+		is_head_of_faith = yes
+		has_clerical_region = yes
+		AND = {
+			holder = { government_has_flag = government_is_republic }
+			gdp_is_republic_title_trigger = yes
+		}
+	}
+}
+
+# Ist der Gefangene ein gültiges Ziel? Scope: Gefangener. $LIEGE$ = Spieler.
+vw_valid_prisoner_trigger = {
+	is_landed = yes
+	is_imprisoned_by = $LIEGE$
+	OR = {
+		is_vassal_of = $LIEGE$
+		AND = {
+			$LIEGE$ = { var:vw_indirect ?= flag:on }
+			target_is_liege_or_above = $LIEGE$
+		}
+	}
+	# Ausnahmen: Erbe, Partner, Rat, Orden, Söldner, Mitregent, Schutz
+	save_temporary_scope_as = vw_prisoner_temp
+	$LIEGE$ = {
+		NOR = {
+			player_heir ?= scope:vw_prisoner_temp
+			diarch ?= scope:vw_prisoner_temp
+		}
+	}
+	NOR = {
+		is_spouse_of = $LIEGE$
+		is_concubine_of = $LIEGE$
+		is_councillor_of = $LIEGE$
+		government_has_flag = government_is_holy_order
+		government_has_flag = government_is_mercenary
+		has_strong_hook = $LIEGE$
+		has_character_flag = titles_protected
+	}
+	any_held_title = { vw_revocable_title_trigger = yes }
+}
+
+# Schweres Vergehen (Rebellion, Verrat, Fraktionsführer). Scope: egal.
+vw_severe_crime_trigger = {
+	OR = {
+		$VASSAL$ = { is_a_faction_leader = yes }
+		$LIEGE$ = {
+			OR = {
+				has_opinion_modifier = { target = $VASSAL$ modifier = declared_war }
+				has_opinion_modifier = { target = $VASSAL$ modifier = declared_war_in_admin }
+				has_opinion_modifier = { target = $VASSAL$ modifier = vassal_lost_faction_revolt_war }
+				has_opinion_modifier = { target = $VASSAL$ modifier = vassal_wp_faction_revolt_war }
+				has_opinion_modifier = { target = $VASSAL$ modifier = peasant_revolt_opinion }
+				has_opinion_modifier = { target = $VASSAL$ modifier = rebellious_vassal_opinion }
+				has_opinion_modifier = { target = $VASSAL$ modifier = treasonous_revoke_refusal }
+				has_opinion_modifier = { target = $VASSAL$ modifier = treasonous_imprison_refusal }
+				has_opinion_modifier = { target = $VASSAL$ modifier = treasonous_retract_refusal }
+				has_opinion_modifier = { target = $VASSAL$ modifier = treasonous_disobeyed_diarch }
+				has_opinion_modifier = { target = $VASSAL$ modifier = treasonous_usurped_my_diarch }
+				has_opinion_modifier = { target = $VASSAL$ modifier = orchestrated_coup_opinion }
+				has_opinion_modifier = { target = $VASSAL$ modifier = coup_plotter_opinion }
+				has_opinion_modifier = { target = $VASSAL$ modifier = enemy_of_the_state_opinion }
+				has_opinion_modifier = { target = $VASSAL$ modifier = impugned_my_sovereignty }
+				has_opinion_modifier = { target = $VASSAL$ modifier = refused_the_great_khan_opinion }
+				has_opinion_modifier = { target = $VASSAL$ modifier = tried_to_become_gok_opinion }
+				has_opinion_modifier = { target = $VASSAL$ modifier = killed_my_child }
+			}
+		}
+	}
+}
+
+# Ist der Titel Teil der Hauptstadt-Grafschaft des Spielers? Scope: Titel.
+vw_in_liege_capital_trigger = {
+	OR = {
+		this = $LIEGE$.capital_county
+		AND = {
+			tier = tier_barony
+			title_province.county ?= $LIEGE$.capital_county
+		}
+	}
+}
+
+# Sind noch Titel aus dem Pool unter diesem Titel (de jure)? Scope: Titel.
+vw_has_pool_title_below_trigger = {
+	any_in_de_jure_hierarchy = {
+		tier = $TIER$
+		has_variable = vw_in_pool
+		NOT = { has_variable = vw_target_holder }
+	}
+}
+
+# Passt die Kultur zur Einstellung? Scope: Kandidat. scope:vw_loc_province muss existieren.
+vw_candidate_culture_trigger = {
+	trigger_if = {
+		limit = { root.var:vw_culture = flag:own }
+		culture = root.culture
+	}
+	trigger_else_if = {
+		limit = { root.var:vw_culture = flag:local }
+		culture = scope:vw_loc_province.culture
+	}
+	trigger_else_if = {
+		limit = { root.var:vw_culture = flag:mixed }
+		OR = {
+			culture = root.culture
+			culture = scope:vw_loc_province.culture
+		}
+	}
+	trigger_else = {
+		NOR = {
+			culture = root.culture
+			culture = scope:vw_loc_province.culture
+		}
+	}
+}
+
+# Passt die Religion zur Einstellung? Scope: Kandidat.
+vw_candidate_faith_trigger = {
+	trigger_if = {
+		limit = { root.var:vw_faith = flag:own }
+		faith = root.faith
+	}
+	trigger_else_if = {
+		limit = { root.var:vw_faith = flag:local }
+		faith = scope:vw_loc_province.faith
+	}
+	trigger_else = {
+		NOR = {
+			faith = root.faith
+			faith = scope:vw_loc_province.faith
+		}
+	}
+}
+
+# Passt die Verwandtschaft zur Einstellung? Scope: Kandidat.
+vw_candidate_kinship_trigger = {
+	OR = {
+		AND = {
+			root.var:vw_family = flag:on
+			exists = house
+			house = root.house
+		}
+		AND = {
+			root.var:vw_branch = flag:on
+			exists = dynasty
+			exists = root.dynasty
+			dynasty = root.dynasty
+			NOT = { house = root.house }
+		}
+		AND = {
+			root.var:vw_unrelated = flag:on
+			trigger_if = {
+				limit = {
+					exists = dynasty
+					exists = root.dynasty
+				}
+				NOT = { dynasty = root.dynasty }
+			}
+			NOT = { is_close_or_extended_family_of = root }
+		}
+	}
+}
+
+# Gültiger bestehender (landloser) Kandidat. Scope: Kandidat. root = Spieler.
+vw_candidate_trigger = {
+	is_adult = yes
+	is_alive = yes
+	is_imprisoned = no
+	is_ruler = no
+	is_landless_adventurer = no
+	NOT = { this = root }
+	NOT = { has_variable = vw_new_ruler }
+	NOR = {
+		root.player_heir ?= this
+		is_spouse_of = root
+		is_concubine_of = root
+		is_councillor_of = root
+		is_hostage = yes
+		has_trait = ambitious
+		has_trait = vengeful
+		has_trait = arbitrary
+		has_trait = deceitful
+		has_trait = paranoid
+		has_trait = sadistic
+		has_trait = callous
+		has_trait = wrathful
+		has_trait = incapable
+		has_trait = infirm
+	}
+	NOT = { any_claim = { always = yes } }
+	opinion = { target = root value >= 0 }
+	can_be_granted_titles_by = { RULER = root }
+	vw_candidate_culture_trigger = yes
+	vw_candidate_faith_trigger = yes
+	vw_candidate_kinship_trigger = yes
+}
+
+# Hat scope:vw_ruler unter scope:vw_title bereits einen Sitz der Stufe $TIER$ vorgemerkt? Scope: egal.
+vw_ruler_has_seat_trigger = {
+	scope:vw_title = {
+		any_in_de_jure_hierarchy = {
+			tier = $TIER$
+			var:vw_target_holder ?= scope:vw_ruler
+		}
+	}
+}
+
+# Grafschaft/Baronie mit Nomaden- oder Hirten-Holding (Hauptprovinz). Scope: Titel ab Baronie.
+# Solche Titel werden nicht neu vergeben (M4: Nomaden/Hirten haben eigene Vergaberegeln).
+vw_steppe_title_trigger = {
+	tier <= tier_county
+	title_province ?= {
+		OR = {
+			has_holding_type = nomad_holding
+			has_holding_type = herder_holding
+		}
+	}
+}

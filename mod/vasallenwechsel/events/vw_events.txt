@@ -1,0 +1,82 @@
+namespace = vw
+
+# Titelentzug in Paketen (versteckt). root = Spieler.
+vw.0100 = {
+	type = character_event
+	hidden = yes
+
+	immediate = {
+		vw_process_batch_effect = yes
+		if = {
+			limit = {
+				has_variable_list = vw_queue
+				any_in_list = { variable = vw_queue count >= 1 }
+			}
+			trigger_event = { id = vw.0100 days = 1 }
+		}
+		else = {
+			clear_variable_list = vw_queue
+			set_variable = { name = vw_phase value = 1 }
+			trigger_event = { id = vw.0200 days = 1 }
+		}
+	}
+}
+
+# Neuvergabe in Phasen von oben nach unten (versteckt). root = Spieler.
+# 1 Kaiserreich, 2 Königreich, 3 Herzogtum, 4 Grafschaft, 5 Baronie, 6 Lehnsherren + Abschluss
+vw.0200 = {
+	type = character_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { var:vw_phase = 1 }
+			vw_distribute_tier_effect = { TIER = tier_empire }
+		}
+		else_if = {
+			limit = { var:vw_phase = 2 }
+			vw_distribute_tier_effect = { TIER = tier_kingdom }
+		}
+		else_if = {
+			limit = { var:vw_phase = 3 }
+			vw_distribute_tier_effect = { TIER = tier_duchy }
+		}
+		else_if = {
+			limit = { var:vw_phase = 4 }
+			vw_distribute_tier_effect = { TIER = tier_county }
+		}
+		else_if = {
+			limit = { var:vw_phase = 5 }
+			vw_distribute_tier_effect = { TIER = tier_barony }
+		}
+		else = {
+			vw_fix_lieges_effect = yes
+		}
+
+		if = {
+			limit = { var:vw_phase < 6 }
+			change_variable = { name = vw_phase add = 1 }
+			trigger_event = { id = vw.0200 days = 1 }
+		}
+		else = {
+			vw_finish_effect = yes
+			trigger_event = vw.0300
+		}
+	}
+}
+
+# Kurze Zusammenfassung für den Spieler.
+vw.0300 = {
+	type = character_event
+	title = vw.0300.t
+	desc = vw.0300.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+
+	option = {
+		name = vw.0300.a
+	}
+}

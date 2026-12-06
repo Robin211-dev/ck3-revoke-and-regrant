@@ -1,0 +1,103 @@
+# VasallenWechsel – Spielregeln (Startwerte)
+# Spielregeln sind nach Spielstart nicht mehr änderbar. Die Werte werden beim ersten Aufruf
+# als Variablen am Spieler gespeichert und können über die Entscheidung
+# vw_decision_settings im laufenden Spiel geändert werden.
+
+vw_rule_revoke_mode = {
+	categories = { titles }
+	default = vw_revoke_justified
+	vw_revoke_justified = { }
+	vw_revoke_all = { }
+}
+
+vw_rule_tyranny = {
+	categories = { titles }
+	default = vw_tyranny_off
+	vw_tyranny_off = { }
+	vw_tyranny_on = { }
+}
+
+vw_rule_indirect = {
+	categories = { titles }
+	default = vw_indirect_off
+	vw_indirect_off = { }
+	vw_indirect_on = { }
+}
+
+vw_rule_structure = {
+	categories = { titles }
+	default = vw_structure_count
+	vw_structure_count = { }
+	vw_structure_duke = { }
+}
+
+vw_rule_government = {
+	categories = { titles }
+	default = vw_gov_liege
+	vw_gov_liege = { }
+	vw_gov_feudal = { }
+	vw_gov_clan = { }
+	vw_gov_republic = { }
+	vw_gov_theocracy = { }
+}
+
+vw_rule_culture = {
+	categories = { titles }
+	default = vw_culture_own
+	vw_culture_own = { }
+	vw_culture_local = { }
+	vw_culture_mixed = { }
+	vw_culture_foreign = { }
+}
+
+vw_rule_faith = {
+	categories = { titles }
+	default = vw_faith_own
+	vw_faith_own = { }
+	vw_faith_local = { }
+	vw_faith_foreign = { }
+}
+
+vw_rule_cand_family = {
+	categories = { titles }
+	default = vw_cand_family_on
+	vw_cand_family_on = { }
+	vw_cand_family_off = { }
+}
+
+vw_rule_cand_branch = {
+	categories = { titles }
+	default = vw_cand_branch_on
+	vw_cand_branch_on = { }
+	vw_cand_branch_off = { }
+}
+
+vw_rule_cand_unrelated = {
+	categories = { titles }
+	default = vw_cand_unrelated_on
+	vw_cand_unrelated_on = { }
+	vw_cand_unrelated_off = { }
+}
+
+vw_rule_cand_source = {
+	categories = { titles }
+	default = vw_source_existing
+	vw_source_existing = { }
+	vw_source_new = { }
+}
+
+vw_rule_batch = {
+	categories = { titles }
+	default = vw_batch_10
+	vw_batch_5 = { }
+	vw_batch_10 = { }
+	vw_batch_25 = { }
+	vw_batch_50 = { }
+}
+
+vw_rule_ai = {
+	categories = { titles }
+	default = vw_ai_off
+	vw_ai_off = { }
+	vw_ai_on = { }
+}
