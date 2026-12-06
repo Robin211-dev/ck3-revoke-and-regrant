@@ -1,4 +1,4 @@
-# VasallenWechsel – Vorlage für neu erschaffene Herrscher (keine riskanten Eigenschaften)
+﻿# VasallenWechsel – Vorlage für neu erschaffene Herrscher (keine riskanten Eigenschaften)
 vw_ruler_template = {
 	age = { 22 40 }
 	random_traits = no

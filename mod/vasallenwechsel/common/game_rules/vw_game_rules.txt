@@ -1,4 +1,4 @@
-# VasallenWechsel – Spielregeln (Startwerte)
+﻿# VasallenWechsel – Spielregeln (Startwerte)
 # Spielregeln sind nach Spielstart nicht mehr änderbar. Die Werte werden beim ersten Aufruf
 # als Variablen am Spieler gespeichert und können über die Entscheidung
 # vw_decision_settings im laufenden Spiel geändert werden.

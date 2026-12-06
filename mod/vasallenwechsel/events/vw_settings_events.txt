@@ -1,4 +1,4 @@
-namespace = vw_settings
+﻿namespace = vw_settings
 
 # Einstellungsfenster. Jede Option schaltet einen Wert weiter und öffnet das Fenster erneut.
 vw_settings.0001 = {

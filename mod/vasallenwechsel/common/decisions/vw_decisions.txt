@@ -1,4 +1,4 @@
-# VasallenWechsel – Entscheidungen
+﻿# VasallenWechsel – Entscheidungen
 
 vw_decision_settings = {
 	picture = {

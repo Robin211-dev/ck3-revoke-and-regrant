@@ -1,4 +1,4 @@
-# VasallenWechsel – Trigger
+﻿# VasallenWechsel – Trigger
 
 # Darf dieser Charakter die Mod-Entscheidungen nutzen? Scope: Charakter.
 vw_can_use_mod_trigger = {
@@ -13,6 +13,11 @@ vw_can_use_mod_trigger = {
 # Angelehnt an revoke_title_interaction (can_be_picked_title + has_valid_target).
 vw_revocable_title_trigger = {
 	is_landless_type_title = no
+	# Hauptstadt-Baronien wandern automatisch mit ihrer Grafschaft
+	NAND = {
+		tier = tier_barony
+		is_capital_barony = yes
+	}
 	title_revocation_standard_can_pick_title_trigger = yes
 	is_leased_out = no
 	NOR = {

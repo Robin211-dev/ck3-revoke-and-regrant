@@ -1,4 +1,4 @@
-# VasallenWechsel – Einstellungen
+﻿# VasallenWechsel – Einstellungen
 # Alle Einstellungen liegen als Variablen (Wert = flag:...) am Spieler (root).
 # Startwerte kommen aus den Spielregeln (vw_game_rules.txt).
 

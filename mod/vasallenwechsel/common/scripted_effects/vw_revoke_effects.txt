@@ -1,4 +1,4 @@
-# VasallenWechsel – Titelentzug (M2)
+﻿# VasallenWechsel – Titelentzug (M2)
 # root = Spieler (Lehnsherr) in allen Effekten.
 
 # Warteschlange mit allen gültigen Gefangenen füllen. Scope: root.
@@ -89,18 +89,8 @@ vw_take_title_effect = {
 # Titel nehmen; bei Grafschaften auch die Hauptstadt-Baronie, falls der Gefangene sie hält.
 # Scope: Titel. scope:vw_prisoner = Gefangener.
 vw_take_title_with_capital_effect = {
-	if = {
-		limit = { tier = tier_county }
-		title_province.barony = { save_scope_as = vw_cap_barony }
-		vw_take_title_effect = yes
-		if = {
-			limit = { scope:vw_cap_barony.holder ?= scope:vw_prisoner }
-			scope:vw_cap_barony = { vw_take_title_effect = yes }
-		}
-	}
-	else = {
-		vw_take_title_effect = yes
-	}
+	# Die Hauptstadt-Baronie einer Grafschaft wechselt automatisch mit (Engine-Regel).
+	vw_take_title_effect = yes
 }
 
 # Einem Gefangenen Titel entziehen. Scope: root. scope:vw_prisoner = Gefangener.

@@ -1,4 +1,4 @@
-# VasallenWechsel – Neuvergabe (M3)
+﻿# VasallenWechsel – Neuvergabe (M3)
 # root = Spieler. Titel im Pool tragen die Variable vw_in_pool und stehen in root.var-Liste vw_pool.
 # vw_target_holder an einem Titel = Charakter, der diesen Titel bekommen soll (Kaskade).
 
@@ -120,7 +120,6 @@ vw_create_ruler_effect = {
 		limit = { var:vw_kin = flag:family }
 		create_character = {
 			template = vw_ruler_template
-			location = scope:vw_loc_province
 			culture = scope:vw_new_culture
 			faith = scope:vw_new_faith
 			gender_female_chance = $GENDER$
@@ -142,7 +141,6 @@ vw_create_ruler_effect = {
 		}
 		create_character = {
 			template = vw_ruler_template
-			location = scope:vw_loc_province
 			culture = scope:vw_new_culture
 			faith = scope:vw_new_faith
 			gender_female_chance = $GENDER$
@@ -154,7 +152,6 @@ vw_create_ruler_effect = {
 	else = {
 		create_character = {
 			template = vw_ruler_template
-			location = scope:vw_loc_province
 			culture = scope:vw_new_culture
 			faith = scope:vw_new_faith
 			gender_female_chance = $GENDER$
@@ -236,6 +233,32 @@ vw_grant_title_effect = {
 		remove_variable = vw_target_holder
 	}
 	remove_list_variable = { name = vw_pool target = scope:vw_title }
+}
+
+# Grafschaft (Scope) sofort an scope:vw_ruler geben. Scope: Grafschaftstitel. root = Spieler.
+vw_grant_county_now_effect = {
+	save_scope_as = vw_county_now
+	create_title_and_vassal_change = {
+		type = granted
+		save_scope_as = vw_county_change
+		add_claim_on_loss = no
+	}
+	change_title_holder = {
+		holder = scope:vw_ruler
+		change = scope:vw_county_change
+	}
+	resolve_title_and_vassal_change = scope:vw_county_change
+	remove_variable = vw_in_pool
+	remove_variable = vw_target_holder
+	root = { remove_list_variable = { name = vw_pool target = scope:vw_county_now } }
+	# Burg-Baronien der Grafschaft für die Baronie-Phase an denselben Herrscher vormerken
+	every_in_de_jure_hierarchy = {
+		limit = {
+			tier = tier_barony
+			title_province = { has_holding_type = castle_holding }
+		}
+		vw_mark_target_effect = yes
+	}
 }
 
 # Titel bleibt beim Spieler (keine passende Vergabe möglich). Scope: root.
@@ -367,6 +390,21 @@ vw_distribute_high_title_effect = {
 		else_if = {
 			limit = { scope:vw_title.tier = tier_duchy }
 			vw_mark_seat_effect = { TIER = tier_county }
+		}
+		# Für diesen Herrscher vorgemerkte Grafschaften sofort vergeben, damit er nie
+		# einen hohen Titel ohne Grafschaft hält (CK3 zerstört solche Titel).
+		if = {
+			limit = { scope:vw_title.tier > tier_county }
+			scope:vw_title = {
+				every_in_de_jure_hierarchy = {
+					limit = {
+						tier = tier_county
+						var:vw_target_holder ?= scope:vw_ruler
+						holder ?= root
+					}
+					vw_grant_county_now_effect = yes
+				}
+			}
 		}
 		else_if = {
 			limit = { scope:vw_title.tier = tier_county }

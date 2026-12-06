@@ -1,4 +1,4 @@
-# VasallenWechsel – Werte
+﻿# VasallenWechsel – Werte
 
 # Bewertung eines Kandidaten für Reichsstabilität. Scope: Kandidat. root = Spieler.
 vw_candidate_score_value = {
@@ -8,7 +8,7 @@ vw_candidate_score_value = {
 	add = martial
 	add = learning
 	add = intrigue
-	add = { value = opinion(root) multiply = 0.5 }
+	add = { value = "opinion(root)" multiply = 0.5 }
 	if = {
 		limit = { has_trait = content }
 		add = 10
