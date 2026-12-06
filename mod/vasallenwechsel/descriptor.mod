@@ -1,7 +1,7 @@
-version="0.1.0"
+version="0.2.0"
 tags={
 	"Gameplay"
 	"Utilities"
 }
-name="VasallenWechsel"
+name="Revoke & Regrant / Enteignen & Neubelehnen"
 supported_version="1.21.*"
