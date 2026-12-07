@@ -24,6 +24,34 @@ vw_rule_indirect = {
 	vw_indirect_on = { }
 }
 
+vw_rule_incl_heir = {
+	categories = { titles }
+	default = vw_incl_heir_off
+	vw_incl_heir_off = { }
+	vw_incl_heir_on = { }
+}
+
+vw_rule_incl_spouse = {
+	categories = { titles }
+	default = vw_incl_spouse_off
+	vw_incl_spouse_off = { }
+	vw_incl_spouse_on = { }
+}
+
+vw_rule_incl_council = {
+	categories = { titles }
+	default = vw_incl_council_off
+	vw_incl_council_off = { }
+	vw_incl_council_on = { }
+}
+
+vw_rule_incl_diarch = {
+	categories = { titles }
+	default = vw_incl_diarch_off
+	vw_incl_diarch_off = { }
+	vw_incl_diarch_on = { }
+}
+
 vw_rule_structure = {
 	categories = { titles }
 	default = vw_structure_count

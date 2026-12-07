@@ -32,6 +32,30 @@ vw_reset_settings_effect = {
 	else = { set_variable = { name = vw_indirect value = flag:off } }
 
 	if = {
+		limit = { has_game_rule = vw_incl_heir_on }
+		set_variable = { name = vw_incl_heir value = flag:on }
+	}
+	else = { set_variable = { name = vw_incl_heir value = flag:off } }
+
+	if = {
+		limit = { has_game_rule = vw_incl_spouse_on }
+		set_variable = { name = vw_incl_spouse value = flag:on }
+	}
+	else = { set_variable = { name = vw_incl_spouse value = flag:off } }
+
+	if = {
+		limit = { has_game_rule = vw_incl_council_on }
+		set_variable = { name = vw_incl_council value = flag:on }
+	}
+	else = { set_variable = { name = vw_incl_council value = flag:off } }
+
+	if = {
+		limit = { has_game_rule = vw_incl_diarch_on }
+		set_variable = { name = vw_incl_diarch value = flag:on }
+	}
+	else = { set_variable = { name = vw_incl_diarch value = flag:off } }
+
+	if = {
 		limit = { has_game_rule = vw_structure_duke }
 		set_variable = { name = vw_structure value = flag:duke }
 	}
@@ -129,7 +153,7 @@ vw_reset_settings_effect = {
 # Hilfseffekt: Ein/Aus-Schalter umlegen. $VAR$ = Variablenname.
 vw_toggle_on_off_effect = {
 	if = {
-		limit = { var:$VAR$ = flag:on }
+		limit = { var:$VAR$ ?= flag:on }
 		set_variable = { name = $VAR$ value = flag:off }
 	}
 	else = { set_variable = { name = $VAR$ value = flag:on } }

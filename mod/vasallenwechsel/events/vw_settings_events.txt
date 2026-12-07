@@ -58,6 +58,62 @@ vw_settings.0001 = {
 		trigger_event = vw_settings.0001
 	}
 
+	# Gefangene Erben einbeziehen
+	option = {
+		name = {
+			trigger = { NOT = { var:vw_incl_heir ?= flag:on } }
+			text = vw_settings.opt.incl_heir.off
+		}
+		name = {
+			trigger = { var:vw_incl_heir ?= flag:on }
+			text = vw_settings.opt.incl_heir.on
+		}
+		vw_toggle_on_off_effect = { VAR = vw_incl_heir }
+		trigger_event = vw_settings.0001
+	}
+
+	# Gefangene Ehepartner und Konkubinen einbeziehen
+	option = {
+		name = {
+			trigger = { NOT = { var:vw_incl_spouse ?= flag:on } }
+			text = vw_settings.opt.incl_spouse.off
+		}
+		name = {
+			trigger = { var:vw_incl_spouse ?= flag:on }
+			text = vw_settings.opt.incl_spouse.on
+		}
+		vw_toggle_on_off_effect = { VAR = vw_incl_spouse }
+		trigger_event = vw_settings.0001
+	}
+
+	# Gefangene Ratsmitglieder einbeziehen
+	option = {
+		name = {
+			trigger = { NOT = { var:vw_incl_council ?= flag:on } }
+			text = vw_settings.opt.incl_council.off
+		}
+		name = {
+			trigger = { var:vw_incl_council ?= flag:on }
+			text = vw_settings.opt.incl_council.on
+		}
+		vw_toggle_on_off_effect = { VAR = vw_incl_council }
+		trigger_event = vw_settings.0001
+	}
+
+	# Gefangene Mitregenten einbeziehen
+	option = {
+		name = {
+			trigger = { NOT = { var:vw_incl_diarch ?= flag:on } }
+			text = vw_settings.opt.incl_diarch.off
+		}
+		name = {
+			trigger = { var:vw_incl_diarch ?= flag:on }
+			text = vw_settings.opt.incl_diarch.on
+		}
+		vw_toggle_on_off_effect = { VAR = vw_incl_diarch }
+		trigger_event = vw_settings.0001
+	}
+
 	# Struktur
 	option = {
 		name = {
