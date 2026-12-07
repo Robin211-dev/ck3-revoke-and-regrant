@@ -344,7 +344,41 @@ vw_distribute_high_title_effect = {
 	if = {
 		limit = { exists = scope:vw_ruler }
 		vw_register_ruler_effect = yes
-		vw_grant_title_effect = yes
+
+		# Ein hoher Titel darf nie an jemanden ohne Grafschaft gehen (die Engine verwirft ihn sonst).
+		# Darum zuerst eine Sitz-Grafschaft (bevorzugt die de-jure-Hauptstadt) sofort vergeben.
+		if = {
+			limit = {
+				scope:vw_title.tier > tier_county
+				scope:vw_ruler = { NOT = { any_held_title = { tier = tier_county } } }
+			}
+			scope:vw_title = {
+				ordered_in_de_jure_hierarchy = {
+					max = 1
+					limit = {
+						tier = tier_county
+						has_variable = vw_in_pool
+						holder ?= root
+						OR = {
+							NOT = { has_variable = vw_target_holder }
+							var:vw_target_holder ?= scope:vw_ruler
+						}
+					}
+					order_by = {
+						value = 0
+						if = {
+							limit = { this = scope:vw_title.title_capital_county }
+							add = 100
+						}
+						if = {
+							limit = { duchy ?= scope:vw_title.title_capital_county.duchy }
+							add = 10
+						}
+					}
+					vw_grant_county_now_effect = yes
+				}
+			}
+		}
 
 		# Kaskade nach unten
 		if = {
@@ -406,7 +440,11 @@ vw_distribute_high_title_effect = {
 				}
 			}
 		}
-		else_if = {
+		# Erst jetzt den Titel selbst vergeben: Der Herrscher hält bereits Land darunter.
+		vw_grant_title_effect = yes
+
+		# Nur für Grafschaften: Rückfall-Bündelung und Baronien vormerken
+		if = {
 			limit = { scope:vw_title.tier = tier_county }
 			# Struktur Herzog/König/Kaiser ohne passenden hohen Titel im Pool (Rückfall):
 			# restliche Pool-Grafschaften desselben de-jure-Herzogtums an denselben Herrscher

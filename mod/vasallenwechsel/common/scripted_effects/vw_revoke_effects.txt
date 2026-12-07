@@ -170,8 +170,13 @@ vw_revoke_prisoner_effect = {
 				add_to_temporary_list = vw_titles_to_take
 			}
 		}
-		every_in_list = {
+		# Vom höchsten Titel abwärts entziehen: Hielte der Gefangene zwischendurch einen hohen
+		# Titel ohne Grafschaft, würde die Engine diesen Titel zerstören.
+		ordered_in_list = {
 			list = vw_titles_to_take
+			order_by = tier
+			max = 999
+			check_range_bounds = no
 			limit = { holder ?= scope:vw_prisoner }
 			if = {
 				limit = { tier > tier_barony }
