@@ -16,7 +16,7 @@ Revoke the titles of all imprisoned vassals with one decision and hand the land 
 - **Regranting:** revoked titles go to new rulers, top-down along the de jure hierarchy. Cities get mayors, temples get bishops.
 - **Structure:** one ruler per county with a duke above, or the duke, king or emperor (hegemon only) receives everything. If the chosen level does not exist, the next lower level is used automatically.
 - **Candidates:** your own house, branches of your dynasty or unrelated characters, existing landless courtiers or newly created rulers. Choice favours stewardship, diplomacy and loyalty and avoids risky traits.
-- **Exceptions:** holy orders and mercenaries are never affected. Your heir, spouses and concubines, council and co-ruler are excluded by default; each group can be included in the settings. Titles in your capital county stay with you.
+- **Exceptions:** holy orders and mercenaries are never affected. Your co-ruler is excluded by default (setting). Heir, spouses and council members are treated like everyone else; to spare an individual prisoner, use the prison interaction "Spare from expropriation". Titles in your capital county stay with you.
 - **Settings:** game rules set the defaults; the decision "Settings" changes them during the game.
 - **Batches:** prisoners are processed in batches per day (5/10/25/50) to keep the game smooth.
 
@@ -40,7 +40,7 @@ Entziehe allen eingekerkerten Vasallen mit einer Entscheidung ihre Titel und gib
 - **Neuvergabe:** Entzogene Titel gehen von oben nach unten entlang der de-jure-Hierarchie an neue Herrscher. Städte bekommen Bürgermeister, Tempel Bischöfe.
 - **Struktur:** ein Herrscher je Grafschaft mit Herzog darüber, oder Herzog, König bzw. Kaiser (nur als Hegemon) bekommt alles. Gibt es die gewählte Stufe nicht, wird automatisch die nächstniedrigere genommen.
 - **Kandidaten:** eigenes Haus, Zweige der Dynastie oder nicht verwandt, bestehende landlose Höflinge oder neu erschaffene Herrscher. Bevorzugt werden Verwaltung, Diplomatie und Loyalität, riskante Eigenschaften werden gemieden.
-- **Ausnahmen:** Orden und Söldner sind nie betroffen. Erbe, Ehepartner und Konkubinen, Rat und Mitregent sind standardmäßig ausgenommen; jede Gruppe lässt sich in den Einstellungen einbeziehen. Titel deiner Hauptstadt-Grafschaft bleiben bei dir.
+- **Ausnahmen:** Orden und Söldner sind nie betroffen. Der Mitregent ist standardmäßig ausgenommen (Einstellung). Erbe, Ehepartner und Ratsmitglieder werden wie alle anderen behandelt; einzelne Gefangene verschonst du über die Gefängnis-Interaktion „Von Enteignung verschonen“. Titel deiner Hauptstadt-Grafschaft bleiben bei dir.
 - **Einstellungen:** Spielregeln legen die Startwerte fest; die Entscheidung „Einstellungen“ ändert sie im laufenden Spiel.
 - **Pakete:** Gefangene werden in Paketen pro Tag verarbeitet (5/10/25/50), damit das Spiel flüssig bleibt.
 

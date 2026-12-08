@@ -1,0 +1,49 @@
+﻿# VasallenWechsel – Interaktionen
+# Einzelne Gefangene von der Massen-Enteignung ausnehmen (z. B. Erbe, Ehepartner, Ratsmitglieder).
+# Die Markierung liegt als Variable vw_spared (Wert = Lehnsherr) am Gefangenen.
+
+vw_spare_interaction = {
+	category = interaction_category_prison
+	icon = prison
+	interface_priority = 10
+	desc = vw_spare_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = { is_ai = no }
+		scope:recipient = {
+			is_imprisoned_by = scope:actor
+			is_landed = yes
+			target_is_liege_or_above = scope:actor
+			NOT = { var:vw_spared ?= scope:actor }
+		}
+	}
+
+	on_accept = {
+		scope:recipient = {
+			set_variable = { name = vw_spared value = scope:actor }
+		}
+	}
+}
+
+vw_unspare_interaction = {
+	category = interaction_category_prison
+	icon = prison
+	interface_priority = 10
+	desc = vw_unspare_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = { is_ai = no }
+		scope:recipient = {
+			is_imprisoned_by = scope:actor
+			var:vw_spared ?= scope:actor
+		}
+	}
+
+	on_accept = {
+		scope:recipient = {
+			remove_variable = vw_spared
+		}
+	}
+}

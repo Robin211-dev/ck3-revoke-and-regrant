@@ -43,15 +43,14 @@ vw_valid_prisoner_trigger = {
 			target_is_liege_or_above = $LIEGE$
 		}
 	}
-	# Ausnahmen: Erbe, Partner, Rat, Orden, Söldner, Mitregent, Schutz
+	# Ausnahmen: vom Spieler verschont, Mitregent, Orden, Söldner, Schutz
+	# Erbe, Ehepartner und Ratsmitglieder werden wie alle anderen behandelt;
+	# einzelne Gefangene lassen sich per Interaktion „Verschonen“ ausnehmen.
+	NOT = { var:vw_spared ?= $LIEGE$ }
 	save_temporary_scope_as = vw_prisoner_temp
-	# Erbe, Partner, Rat, Mitregent: nur wenn die jeweilige Einstellung sie einbezieht
+	# Mitregent: nur wenn die Einstellung ihn einbezieht
 	$LIEGE$ = {
-		NOR = {
-			AND = {
-				NOT = { var:vw_incl_heir ?= flag:on }
-				player_heir ?= scope:vw_prisoner_temp
-			}
+		NOT = {
 			AND = {
 				NOT = { var:vw_incl_diarch ?= flag:on }
 				diarch ?= scope:vw_prisoner_temp
@@ -59,17 +58,6 @@ vw_valid_prisoner_trigger = {
 		}
 	}
 	NOR = {
-		AND = {
-			$LIEGE$ = { NOT = { var:vw_incl_spouse ?= flag:on } }
-			OR = {
-				is_spouse_of = $LIEGE$
-				is_concubine_of = $LIEGE$
-			}
-		}
-		AND = {
-			$LIEGE$ = { NOT = { var:vw_incl_council ?= flag:on } }
-			is_councillor_of = $LIEGE$
-		}
 		government_has_flag = government_is_holy_order
 		government_has_flag = government_is_mercenary
 		has_strong_hook = $LIEGE$

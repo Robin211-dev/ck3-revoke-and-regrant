@@ -768,27 +768,13 @@ vw_count_skipped_effect = {
 		}
 		save_scope_as = vw_skipped
 		if = {
-			# Durch Einstellung ausgenommen: Erbe, Partner, Rat, Mitregent
+			# Vom Spieler verschont oder Mitregent per Einstellung ausgenommen
 			limit = {
 				OR = {
-					AND = {
-						root = { NOT = { var:vw_incl_heir ?= flag:on } }
-						root.player_heir ?= scope:vw_skipped
-					}
+					var:vw_spared ?= root
 					AND = {
 						root = { NOT = { var:vw_incl_diarch ?= flag:on } }
 						root.diarch ?= scope:vw_skipped
-					}
-					AND = {
-						root = { NOT = { var:vw_incl_spouse ?= flag:on } }
-						OR = {
-							is_spouse_of = root
-							is_concubine_of = root
-						}
-					}
-					AND = {
-						root = { NOT = { var:vw_incl_council ?= flag:on } }
-						is_councillor_of = root
 					}
 				}
 			}
