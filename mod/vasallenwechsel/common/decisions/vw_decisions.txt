@@ -65,6 +65,11 @@ vw_decision_revoke_prisoners = {
 			set_variable = { name = vw_stat_prisoners value = 0 }
 			set_variable = { name = vw_stat_rulers value = 0 }
 			set_variable = { name = vw_stat_vassals value = 0 }
+			set_variable = { name = vw_stat_unjust value = 0 }
+			set_variable = { name = vw_stat_skip_excluded value = 0 }
+			set_variable = { name = vw_stat_skip_protected value = 0 }
+			set_variable = { name = vw_stat_skip_indirect value = 0 }
+			set_variable = { name = vw_stat_skip_legal value = 0 }
 			clear_variable_list = vw_processed_list
 			clear_variable_list = vw_pool
 			clear_variable_list = vw_new_rulers

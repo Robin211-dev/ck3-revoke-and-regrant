@@ -134,7 +134,7 @@
  vw_settings.opt.reset:0 "Auf Spielregeln zurücksetzen"
  vw_settings.opt.done:0 "Fertig"
  vw.0300.t:0 "Enteignung abgeschlossen"
- vw.0300.desc:0 "Die Neuvergabe ist abgeschlossen.\n\nGefangene enteignet: [ROOT.Char.MakeScope.Var('vw_stat_prisoners').GetValue|0]\nEntzogene Titel: [ROOT.Char.MakeScope.Var('vw_stat_titles').GetValue|0]\nNeue Herrscher: [ROOT.Char.MakeScope.Var('vw_stat_rulers').GetValue|0]\nVasallen an neue Lehnsherren übertragen: [ROOT.Char.MakeScope.Var('vw_stat_vassals').GetValue|0]"
+ vw.0300.desc:0 "Die Neuvergabe ist abgeschlossen.\n\nGefangene enteignet: [ROOT.Char.MakeScope.Var('vw_stat_prisoners').GetValue|0]\nEntzogene Titel: [ROOT.Char.MakeScope.Var('vw_stat_titles').GetValue|0]\nNeue Herrscher: [ROOT.Char.MakeScope.Var('vw_stat_rulers').GetValue|0]\nVasallen an neue Lehnsherren übertragen: [ROOT.Char.MakeScope.Var('vw_stat_vassals').GetValue|0]\n\nNicht enteignet:\n- ohne Rechtfertigung (Tyrannei aus): [ROOT.Char.MakeScope.Var('vw_stat_unjust').GetValue|0]\n- durch Einstellung ausgenommen (Erbe, Partner, Rat, Mitregent): [ROOT.Char.MakeScope.Var('vw_stat_skip_excluded').GetValue|0]\n- geschützt (Orden, Söldner, starker Haken, Vertrag): [ROOT.Char.MakeScope.Var('vw_stat_skip_protected').GetValue|0]\n- indirekte Vasallen (Option aus): [ROOT.Char.MakeScope.Var('vw_stat_skip_indirect').GetValue|0]\n- rechtlich nicht erlaubt (Kronautorität, Krieg, Waffenstillstand, Bündnis): [ROOT.Char.MakeScope.Var('vw_stat_skip_legal').GetValue|0]"
  vw.0300.a:0 "Verstanden"
  rule_vw_rule_incl_heir:0 "Enteignen & Neubelehnen: Gefangene Erben"
  setting_vw_incl_heir_off:0 "Ausschließen"

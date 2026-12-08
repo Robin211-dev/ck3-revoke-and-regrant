@@ -83,6 +83,7 @@ vw_take_title_effect = {
 	root = {
 		save_scope_as = actor
 		save_scope_as = puppet_or_actor
+		save_scope_value_as = { name = hook value = no }
 		# Schweres Vergehen: jeder Titel ist gerechtfertigt
 		if = {
 			limit = {
@@ -222,12 +223,10 @@ vw_revoke_prisoner_effect = {
 	if = {
 		limit = { NOT = { var:vw_scope = flag:none } }
 		change_variable = { name = vw_stat_prisoners add = 1 }
-		scope:vw_prisoner = {
-			add_opinion = {
-				target = root
-				modifier = revoked_title
-			}
-		}
+	}
+	else = {
+		# Kein Grund und Tyrannei aus: nichts entzogen
+		change_variable = { name = vw_stat_unjust add = 1 }
 	}
 	remove_variable = vw_justified
 	remove_variable = vw_scope

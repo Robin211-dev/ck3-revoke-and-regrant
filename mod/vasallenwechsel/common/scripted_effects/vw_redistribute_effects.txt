@@ -230,7 +230,7 @@ vw_grant_opinion_effect = {
 				limit = { is_lowborn = yes }
 				root = {
 					every_vassal = {
-						limit = { vassal_stance = courtly }
+						vassal_stance = courtly
 						add_opinion = { target = root modifier = courtly_lowborn_grant_opinion opinion = -5 }
 					}
 				}
@@ -243,7 +243,7 @@ vw_grant_opinion_effect = {
 				limit = { is_lowborn = yes }
 				root = {
 					every_vassal = {
-						limit = { vassal_stance = courtly }
+						vassal_stance = courtly
 						add_opinion = { target = root modifier = courtly_lowborn_grant_opinion opinion = -20 }
 					}
 				}
@@ -256,7 +256,7 @@ vw_grant_opinion_effect = {
 				limit = { is_lowborn = yes }
 				root = {
 					every_vassal = {
-						limit = { vassal_stance = courtly }
+						vassal_stance = courtly
 						add_opinion = { target = root modifier = courtly_lowborn_grant_opinion opinion = -50 }
 					}
 				}
@@ -269,7 +269,7 @@ vw_grant_opinion_effect = {
 				limit = { is_lowborn = yes }
 				root = {
 					every_vassal = {
-						limit = { vassal_stance = courtly }
+						vassal_stance = courtly
 						add_opinion = { target = root modifier = courtly_lowborn_grant_opinion opinion = -80 }
 					}
 				}
@@ -757,7 +757,73 @@ vw_fix_lieges_effect = {
 	vw_fix_lieges_tier_effect = { TIER = tier_kingdom }
 }
 
+# Nicht enteignete Gefangene nach Grund zählen (für die Zusammenfassung). Scope: root.
+vw_count_skipped_effect = {
+	every_prisoner = {
+		limit = {
+			is_landed = yes
+			NOT = { has_variable = vw_processed }
+			target_is_liege_or_above = root
+			any_held_title = { vw_revocable_title_trigger = yes }
+		}
+		save_scope_as = vw_skipped
+		if = {
+			# Durch Einstellung ausgenommen: Erbe, Partner, Rat, Mitregent
+			limit = {
+				OR = {
+					AND = {
+						root = { NOT = { var:vw_incl_heir ?= flag:on } }
+						root.player_heir ?= scope:vw_skipped
+					}
+					AND = {
+						root = { NOT = { var:vw_incl_diarch ?= flag:on } }
+						root.diarch ?= scope:vw_skipped
+					}
+					AND = {
+						root = { NOT = { var:vw_incl_spouse ?= flag:on } }
+						OR = {
+							is_spouse_of = root
+							is_concubine_of = root
+						}
+					}
+					AND = {
+						root = { NOT = { var:vw_incl_council ?= flag:on } }
+						is_councillor_of = root
+					}
+				}
+			}
+			root = { change_variable = { name = vw_stat_skip_excluded add = 1 } }
+		}
+		else_if = {
+			# Geschützt: Orden, Söldner, starker Haken, Titelschutz, Vasallenvertrag
+			limit = {
+				OR = {
+					government_has_flag = government_is_holy_order
+					government_has_flag = government_is_mercenary
+					has_strong_hook = root
+					has_character_flag = titles_protected
+					vassal_contract_has_flag = vassal_contract_cannot_revoke_titles
+				}
+			}
+			root = { change_variable = { name = vw_stat_skip_protected add = 1 } }
+		}
+		else_if = {
+			# Indirekter Vasall bei ausgeschalteter Option
+			limit = {
+				NOT = { is_vassal_of = root }
+				root = { NOT = { var:vw_indirect ?= flag:on } }
+			}
+			root = { change_variable = { name = vw_stat_skip_indirect add = 1 } }
+		}
+		else = {
+			# Vanilla-Recht: Kronautorität, Krieg, Waffenstillstand, Bündnis ohne Grund
+			root = { change_variable = { name = vw_stat_skip_legal add = 1 } }
+		}
+	}
+}
+
 vw_finish_effect = {
+	vw_count_skipped_effect = yes
 	every_in_list = {
 		variable = vw_new_rulers
 		limit = { is_alive = yes is_landed = yes }
