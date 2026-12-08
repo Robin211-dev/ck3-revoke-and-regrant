@@ -165,3 +165,4 @@
  vw_settings.opt.incl_diarch.off:0 "Co-rulers (diarchs): excluded"
  vw_settings.opt.incl_diarch.on:0 "Co-rulers (diarchs): included"
  vw_severe_crime_revoke_reason:0 "Severe crime: all titles forfeit"
+ vw_law_forbids_revoke_tt:0 "Your [crown_authority|E] (or equivalent realm law) is too low to revoke titles. Only barons can be expropriated."

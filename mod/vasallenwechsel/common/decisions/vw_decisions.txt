@@ -39,6 +39,15 @@ vw_decision_revoke_prisoners = {
 			text = vw_not_running_tt
 			NOT = { has_variable = vw_running }
 		}
+		# Hinweis, wenn die Kronautorität (bzw. das Stammes-/Kirchen-/Republik-Gesetz) zu niedrig ist
+		custom_tooltip = {
+			text = vw_law_forbids_revoke_tt
+			OR = {
+				has_realm_law_flag = title_revocation_allowed
+				government_has_mechanic = administrative
+				any_prisoner = { vw_valid_prisoner_trigger = { LIEGE = root } }
+			}
+		}
 		custom_tooltip = {
 			text = vw_has_prisoners_tt
 			any_prisoner = {

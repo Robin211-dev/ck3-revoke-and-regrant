@@ -76,6 +76,41 @@ vw_valid_prisoner_trigger = {
 		has_character_flag = titles_protected
 	}
 	any_held_title = { vw_revocable_title_trigger = yes }
+	# Rechtliche Voraussetzungen wie beim Vanilla-Titelentzug
+	vw_revoke_legal_trigger = { LIEGE = $LIEGE$ }
+}
+
+# Darf der Lehnsherr diesem Vasallen nach Vanilla-Regeln überhaupt Titel entziehen?
+# (Kronautorität bzw. Stammes-/Kirchen-/Republik-Gesetz, Vasallenvertrag, Krieg, Waffenstillstand, Bündnis)
+# Scope: Vasall.
+vw_revoke_legal_trigger = {
+	save_temporary_scope_as = vw_legal_vassal
+	trigger_if = {
+		limit = { highest_held_title_tier = tier_barony }
+		always = yes # Barone dürfen immer enteignet werden
+	}
+	trigger_else_if = {
+		limit = { $LIEGE$ = { government_has_mechanic = administrative } }
+		always = yes
+	}
+	trigger_else = {
+		$LIEGE$ = { has_realm_law_flag = title_revocation_allowed }
+	}
+	NOT = { vassal_contract_has_flag = vassal_contract_cannot_revoke_titles }
+	trigger_if = {
+		limit = { vassal_contract_has_flag = admin_cannot_revoke_titles_without_cause }
+		$LIEGE$ = { has_revoke_title_reason = scope:vw_legal_vassal }
+	}
+	$LIEGE$ = {
+		NOR = {
+			is_at_war_with = scope:vw_legal_vassal
+			has_truce = scope:vw_legal_vassal
+		}
+		trigger_if = {
+			limit = { is_allied_to = scope:vw_legal_vassal }
+			has_revoke_title_reason = scope:vw_legal_vassal
+		}
+	}
 }
 
 # Schweres Vergehen (Rebellion, Verrat, Fraktionsführer). Scope: egal.
