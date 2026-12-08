@@ -164,3 +164,4 @@
  setting_vw_incl_diarch_on_desc:0 "Imprisoned co-rulers (diarchs) lose their titles like other vassals."
  vw_settings.opt.incl_diarch.off:0 "Co-rulers (diarchs): excluded"
  vw_settings.opt.incl_diarch.on:0 "Co-rulers (diarchs): included"
+ vw_severe_crime_revoke_reason:0 "Severe crime: all titles forfeit"

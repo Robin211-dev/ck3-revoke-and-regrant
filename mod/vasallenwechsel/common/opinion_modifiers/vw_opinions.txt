@@ -1,0 +1,10 @@
+﻿# Enteignen & Neubelehnen – Meinungsmodifikatoren
+
+# Ein schweres Vergehen rechtfertigt den Entzug aller Titel. Vanilla verbraucht pro entzogenem
+# Titel einen Entzugsgrund; dieser Grund wird vor jedem weiteren Titel kurz gesetzt und sofort
+# vom Vanilla-Effekt wieder verbraucht. Er ist im Spiel praktisch nie sichtbar.
+vw_severe_crime_revoke_reason = {
+	opinion = 0
+	days = 1
+	revoke_title_reason = yes
+}

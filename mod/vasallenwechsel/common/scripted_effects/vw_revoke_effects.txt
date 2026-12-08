@@ -76,6 +76,27 @@ vw_take_title_effect = {
 	}
 	resolve_title_and_vassal_change = scope:vw_change
 	root = { change_variable = { name = vw_stat_titles add = 1 } }
+
+	# Folgen wie beim Vanilla-Titelentzug von Hand: Tyrannei (falls ungerechtfertigt),
+	# Legitimität, kulturelle Akzeptanz, Stress, Frömmigkeit bei Theokraten, Grund verbrauchen.
+	save_scope_as = landed_title
+	root = {
+		save_scope_as = actor
+		save_scope_as = puppet_or_actor
+		# Schweres Vergehen: jeder Titel ist gerechtfertigt
+		if = {
+			limit = {
+				var:vw_justified ?= flag:all
+				scope:landed_title.tier > tier_barony
+				NOT = { has_revoke_title_reason = scope:vw_prisoner }
+			}
+			add_opinion = {
+				target = scope:vw_prisoner
+				modifier = vw_severe_crime_revoke_reason
+			}
+		}
+		revoke_title_interaction_effect = yes
+	}
 	# Vormerken für die Neuvergabe. Ausnahmen (bleiben beim Spieler): Hauptstadt-Grafschaft,
 	# Nomaden-/Hirtenland, Hegemonien, Kaiserreiche (außer der Spieler ist Hegemon).
 	if = {
@@ -154,6 +175,8 @@ vw_revoke_prisoner_effect = {
 		}
 	}
 
+	scope:vw_prisoner = { save_scope_as = recipient }
+
 	# 4) Entziehen und Titel über Baronie zählen
 	set_variable = { name = vw_count value = 0 }
 	if = {
@@ -195,34 +218,10 @@ vw_revoke_prisoner_effect = {
 		}
 	}
 
-	# 5) Folgen: Grund verbrauchen, Tyrannei für Ungerechtfertigtes, Meinung
+	# 5) Folgen pro Titel macht der Vanilla-Effekt in vw_take_title_effect; hier nur Statistik und Meinung
 	if = {
 		limit = { NOT = { var:vw_scope = flag:none } }
 		change_variable = { name = vw_stat_prisoners add = 1 }
-		# Ungerechtfertigte Titel = gezählte Titel minus gerechtfertigte
-		if = {
-			limit = { var:vw_justified = flag:all }
-			set_variable = { name = vw_unjust value = 0 }
-		}
-		else_if = {
-			limit = { var:vw_justified = flag:one }
-			set_variable = { name = vw_unjust value = var:vw_count }
-			change_variable = { name = vw_unjust add = -1 }
-		}
-		else = {
-			set_variable = { name = vw_unjust value = var:vw_count }
-		}
-		if = {
-			limit = { has_revoke_title_reason = scope:vw_prisoner }
-			consume_revoke_title_reason = scope:vw_prisoner
-		}
-		if = {
-			limit = { var:vw_unjust > 0 }
-			add_tyranny = {
-				value = revoke_title_tyranny_gain
-				multiply = var:vw_unjust
-			}
-		}
 		scope:vw_prisoner = {
 			add_opinion = {
 				target = root
@@ -233,5 +232,4 @@ vw_revoke_prisoner_effect = {
 	remove_variable = vw_justified
 	remove_variable = vw_scope
 	remove_variable = vw_count
-	remove_variable = vw_unjust
 }

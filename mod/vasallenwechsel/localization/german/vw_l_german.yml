@@ -164,3 +164,4 @@
  setting_vw_incl_diarch_on_desc:0 "Gefangene Mitregenten verlieren ihre Titel wie andere Vasallen."
  vw_settings.opt.incl_diarch.off:0 "Mitregenten: ausgeschlossen"
  vw_settings.opt.incl_diarch.on:0 "Mitregenten: einbezogen"
+ vw_severe_crime_revoke_reason:0 "Schweres Vergehen: alle Titel verwirkt"

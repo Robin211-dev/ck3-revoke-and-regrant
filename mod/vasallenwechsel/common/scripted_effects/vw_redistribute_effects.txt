@@ -214,7 +214,8 @@ vw_register_ruler_effect = {
 	}
 }
 
-# Meinungsbonus wie in der Vanilla-Interaktion „Titel vergeben“ (stapelbar, 50 Jahre).
+# Meinung wie in der Vanilla-Interaktion „Titel vergeben“: Bonus beim Empfänger (stapelbar, 50 Jahre),
+# Malus bei höfischen Vasallen, wenn der Empfänger niedrig geboren ist.
 # Scope: egal. $TITLE$ = vergebener Titel, scope:vw_ruler = Empfänger, root = Spieler.
 vw_grant_opinion_effect = {
 	scope:vw_ruler = {
@@ -225,18 +226,54 @@ vw_grant_opinion_effect = {
 		else_if = {
 			limit = { $TITLE$.tier = tier_county }
 			add_opinion = { target = root modifier = received_title_county }
+			if = {
+				limit = { is_lowborn = yes }
+				root = {
+					every_vassal = {
+						limit = { vassal_stance = courtly }
+						add_opinion = { target = root modifier = courtly_lowborn_grant_opinion opinion = -5 }
+					}
+				}
+			}
 		}
 		else_if = {
 			limit = { $TITLE$.tier = tier_duchy }
 			add_opinion = { target = root modifier = received_title_duchy }
+			if = {
+				limit = { is_lowborn = yes }
+				root = {
+					every_vassal = {
+						limit = { vassal_stance = courtly }
+						add_opinion = { target = root modifier = courtly_lowborn_grant_opinion opinion = -20 }
+					}
+				}
+			}
 		}
 		else_if = {
 			limit = { $TITLE$.tier = tier_kingdom }
 			add_opinion = { target = root modifier = received_title_kingdom }
+			if = {
+				limit = { is_lowborn = yes }
+				root = {
+					every_vassal = {
+						limit = { vassal_stance = courtly }
+						add_opinion = { target = root modifier = courtly_lowborn_grant_opinion opinion = -50 }
+					}
+				}
+			}
 		}
 		else_if = {
 			limit = { $TITLE$.tier >= tier_empire }
 			add_opinion = { target = root modifier = received_title_empire }
+			if = {
+				limit = { is_lowborn = yes }
+				root = {
+					every_vassal = {
+						limit = { vassal_stance = courtly }
+						add_opinion = { target = root modifier = courtly_lowborn_grant_opinion opinion = -80 }
+					}
+				}
+			}
 		}
 	}
 }
@@ -364,17 +401,41 @@ vw_distribute_high_title_effect = {
 				NOT = { vw_has_pool_title_below_trigger = { TIER = tier_county } }
 			}
 		}
-		vw_keep_title_effect = yes
+		scope:vw_title = {
+			ordered_in_de_jure_hierarchy = {
+				max = 1
+				limit = {
+					tier = tier_county
+					holder ?= {
+						is_vassal_of = root
+						is_imprisoned = no
+						highest_held_title_tier < scope:vw_title.tier
+					}
+				}
+				order_by = {
+					value = holder.highest_held_title_tier
+					if = {
+						limit = { this = scope:vw_title.title_capital_county }
+						add = 10
+					}
+				}
+				holder = { save_scope_as = vw_ruler }
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:vw_ruler } }
+			vw_keep_title_effect = yes
+		}
 	}
 	else = {
 		vw_get_ruler_effect = yes
 	}
 
-	# Sicherheitsnetz: Gefangene erhalten nie etwas
+	# Sicherheitsnetz: Gefangene erhalten nie etwas, stattdessen ein brauchbarer neuer Herrscher
 	if = {
 		limit = { scope:vw_ruler ?= { is_imprisoned = yes } }
 		clear_saved_scope = vw_ruler
-		vw_keep_title_effect = yes
+		vw_get_ruler_effect = yes
 	}
 	if = {
 		limit = { exists = scope:vw_ruler }
@@ -554,7 +615,7 @@ vw_distribute_barony_effect = {
 	if = {
 		limit = { scope:vw_ruler ?= { is_imprisoned = yes } }
 		clear_saved_scope = vw_ruler
-		vw_keep_title_effect = yes
+		vw_get_ruler_effect = yes
 	}
 	if = {
 		limit = { exists = scope:vw_ruler }
@@ -633,9 +694,10 @@ vw_apply_government_effect = {
 
 # Lehnsverhältnisse ordnen: Neue Herrscher werden Vasallen des neuen Inhabers
 # ihres de-jure-Lehnsherrn-Titels. Scope: root.
-# Direkten Vasallen des Spielers (Stufe $TIER$) wie in der Vanilla-Interaktion „Vasall übertragen“
-# an den nächsten de-jure-Lehnsherrn geben, wenn dieser neu eingesetzt wurde oder unter einem
-# neu eingesetzten Herrscher steht. Der Empfänger erhält „Vasall erhalten“ (+40 Meinung).
+# Direkten Vasallen des Spielers (Stufe $TIER$) wie mit der Vanilla-Interaktion „Vasall übertragen“
+# an den nächsten de-jure-Lehnsherrn geben, der ebenfalls direkter Vasall des Spielers ist.
+# Betroffen sind neu eingesetzte Herrscher und alle, über denen de jure ein neuer Herrscher steht.
+# Empfänger erhält „Vasall erhalten“ (+40). Barone kann Vanilla nicht übertragen: sie wechseln ohne Bonus.
 vw_fix_lieges_tier_effect = {
 	every_vassal = {
 		limit = {
@@ -671,10 +733,13 @@ vw_fix_lieges_tier_effect = {
 					}
 				}
 				resolve_title_and_vassal_change = scope:vw_liege_change
-				scope:vw_new_liege = {
-					add_opinion = {
-						target = root
-						modifier = granted_vassal
+				if = {
+					limit = { scope:vw_vassal.highest_held_title_tier > tier_barony }
+					scope:vw_new_liege = {
+						add_opinion = {
+							target = root
+							modifier = granted_vassal
+						}
 					}
 				}
 				change_variable = { name = vw_stat_vassals add = 1 }
@@ -683,15 +748,15 @@ vw_fix_lieges_tier_effect = {
 	}
 }
 
-# Von oben nach unten, damit zuerst Könige zum neuen Kaiser wandern und dann Herzöge zu ihrem König.
+# Von unten nach oben: Vanilla erlaubt nur Übertragungen an eigene direkte Vasallen. Erst gehen
+# Grafen an ihren Herzog, dann der Herzog (mit seinen Grafen) an den König, dann der König an den Kaiser.
 vw_fix_lieges_effect = {
-	vw_fix_lieges_tier_effect = { TIER = tier_kingdom }
-	vw_fix_lieges_tier_effect = { TIER = tier_duchy }
-	vw_fix_lieges_tier_effect = { TIER = tier_county }
 	vw_fix_lieges_tier_effect = { TIER = tier_barony }
+	vw_fix_lieges_tier_effect = { TIER = tier_county }
+	vw_fix_lieges_tier_effect = { TIER = tier_duchy }
+	vw_fix_lieges_tier_effect = { TIER = tier_kingdom }
 }
 
-# Abschluss: Regierungsformen setzen, aufräumen. Scope: root.
 vw_finish_effect = {
 	every_in_list = {
 		variable = vw_new_rulers
