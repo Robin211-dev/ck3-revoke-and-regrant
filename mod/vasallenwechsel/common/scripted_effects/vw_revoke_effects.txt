@@ -5,7 +5,10 @@
 vw_build_queue_effect = {
 	clear_variable_list = vw_queue
 	every_prisoner = {
-		limit = { vw_valid_prisoner_trigger = { LIEGE = root } }
+		limit = {
+			NOT = { has_variable = vw_processed }
+			vw_valid_prisoner_trigger = { LIEGE = root }
+		}
 		root = {
 			add_to_variable_list = { name = vw_queue target = prev }
 		}
@@ -27,7 +30,13 @@ vw_process_batch_n_effect = {
 			remove_list_variable = { name = vw_queue target = prev }
 		}
 		if = {
-			limit = { vw_valid_prisoner_trigger = { LIEGE = root } }
+			limit = {
+				NOT = { has_variable = vw_processed }
+				vw_valid_prisoner_trigger = { LIEGE = root }
+			}
+			# Jeden Gefangenen nur einmal pro Durchlauf bearbeiten
+			set_variable = { name = vw_processed value = yes }
+			root = { add_to_variable_list = { name = vw_processed_list target = prev } }
 			save_scope_as = vw_prisoner
 			root = { vw_revoke_prisoner_effect = yes }
 		}

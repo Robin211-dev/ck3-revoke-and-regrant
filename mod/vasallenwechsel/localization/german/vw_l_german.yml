@@ -134,7 +134,7 @@
  vw_settings.opt.reset:0 "Auf Spielregeln zurücksetzen"
  vw_settings.opt.done:0 "Fertig"
  vw.0300.t:0 "Enteignung abgeschlossen"
- vw.0300.desc:0 "Die Neuvergabe ist abgeschlossen.\n\nGefangene enteignet: [ROOT.Char.MakeScope.Var('vw_stat_prisoners').GetValue|0]\nEntzogene Titel: [ROOT.Char.MakeScope.Var('vw_stat_titles').GetValue|0]\nNeue Herrscher: [ROOT.Char.MakeScope.Var('vw_stat_rulers').GetValue|0]"
+ vw.0300.desc:0 "Die Neuvergabe ist abgeschlossen.\n\nGefangene enteignet: [ROOT.Char.MakeScope.Var('vw_stat_prisoners').GetValue|0]\nEntzogene Titel: [ROOT.Char.MakeScope.Var('vw_stat_titles').GetValue|0]\nNeue Herrscher: [ROOT.Char.MakeScope.Var('vw_stat_rulers').GetValue|0]\nVasallen an neue Lehnsherren übertragen: [ROOT.Char.MakeScope.Var('vw_stat_vassals').GetValue|0]"
  vw.0300.a:0 "Verstanden"
  rule_vw_rule_incl_heir:0 "Enteignen & Neubelehnen: Gefangene Erben"
  setting_vw_incl_heir_off:0 "Ausschließen"

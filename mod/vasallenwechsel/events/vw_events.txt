@@ -7,6 +7,17 @@ vw.0100 = {
 
 	immediate = {
 		vw_process_batch_effect = yes
+		# Queue leer: neu aufbauen. Durch den Entzug können Untervasallen (z. B. Könige eines
+		# enteigneten Kaisers) zu direkten Vasallen geworden sein und sind jetzt enteigenbar.
+		if = {
+			limit = {
+				NOT = {
+					has_variable_list = vw_queue
+					any_in_list = { variable = vw_queue count >= 1 }
+				}
+			}
+			vw_build_queue_effect = yes
+		}
 		if = {
 			limit = {
 				has_variable_list = vw_queue

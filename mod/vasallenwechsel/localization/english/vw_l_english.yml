@@ -134,7 +134,7 @@
  vw_settings.opt.reset:0 "Reset to game rules"
  vw_settings.opt.done:0 "Done"
  vw.0300.t:0 "Expropriation complete"
- vw.0300.desc:0 "The redistribution is finished.\n\nPrisoners expropriated: [ROOT.Char.MakeScope.Var('vw_stat_prisoners').GetValue|0]\nTitles revoked: [ROOT.Char.MakeScope.Var('vw_stat_titles').GetValue|0]\nNew rulers: [ROOT.Char.MakeScope.Var('vw_stat_rulers').GetValue|0]"
+ vw.0300.desc:0 "The redistribution is finished.\n\nPrisoners expropriated: [ROOT.Char.MakeScope.Var('vw_stat_prisoners').GetValue|0]\nTitles revoked: [ROOT.Char.MakeScope.Var('vw_stat_titles').GetValue|0]\nNew rulers: [ROOT.Char.MakeScope.Var('vw_stat_rulers').GetValue|0]\nVassals transferred to new lieges: [ROOT.Char.MakeScope.Var('vw_stat_vassals').GetValue|0]"
  vw.0300.a:0 "Understood"
  rule_vw_rule_incl_heir:0 "Revoke & Regrant: Imprisoned heirs"
  setting_vw_incl_heir_off:0 "Exclude"

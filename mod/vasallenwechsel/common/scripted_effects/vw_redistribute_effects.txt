@@ -341,6 +341,12 @@ vw_distribute_high_title_effect = {
 		vw_get_ruler_effect = yes
 	}
 
+	# Sicherheitsnetz: Gefangene erhalten nie etwas
+	if = {
+		limit = { scope:vw_ruler ?= { is_imprisoned = yes } }
+		clear_saved_scope = vw_ruler
+		vw_keep_title_effect = yes
+	}
 	if = {
 		limit = { exists = scope:vw_ruler }
 		vw_register_ruler_effect = yes
@@ -503,6 +509,7 @@ vw_distribute_barony_effect = {
 		limit = {
 			scope:vw_title.title_province.county.holder ?= {
 				has_variable = vw_new_ruler
+				is_imprisoned = no
 			}
 		}
 		scope:vw_title.title_province.county.holder = { save_scope_as = vw_ruler }
@@ -513,6 +520,11 @@ vw_distribute_barony_effect = {
 	}
 	else = {
 		# Andere Holding-Arten (Stamm, Nomade, ...) bleiben beim Spieler
+		vw_keep_title_effect = yes
+	}
+	if = {
+		limit = { scope:vw_ruler ?= { is_imprisoned = yes } }
+		clear_saved_scope = vw_ruler
 		vw_keep_title_effect = yes
 	}
 	if = {
@@ -592,41 +604,62 @@ vw_apply_government_effect = {
 
 # Lehnsverhältnisse ordnen: Neue Herrscher werden Vasallen des neuen Inhabers
 # ihres de-jure-Lehnsherrn-Titels. Scope: root.
-vw_fix_lieges_effect = {
-	every_in_list = {
-		variable = vw_new_rulers
+# Direkten Vasallen des Spielers (Stufe $TIER$) wie in der Vanilla-Interaktion „Vasall übertragen“
+# an den nächsten de-jure-Lehnsherrn geben, wenn dieser neu eingesetzt wurde oder unter einem
+# neu eingesetzten Herrscher steht. Der Empfänger erhält „Vasall erhalten“ (+40 Meinung).
+vw_fix_lieges_tier_effect = {
+	every_vassal = {
 		limit = {
-			is_alive = yes
-			is_landed = yes
-			exists = primary_title.de_jure_liege.holder
+			primary_title.tier = $TIER$
+			vw_transferable_vassal_trigger = yes
 		}
 		save_scope_as = vw_vassal
-		primary_title.de_jure_liege.holder = { save_scope_as = vw_new_liege }
+		clear_saved_scope = vw_new_liege
 		if = {
-			limit = {
-				NOT = { scope:vw_new_liege = scope:vw_vassal }
+			limit = { primary_title.de_jure_liege.holder ?= { vw_vassal_receiver_trigger = yes } }
+			primary_title.de_jure_liege.holder = { save_scope_as = vw_new_liege }
+		}
+		else_if = {
+			limit = { primary_title.de_jure_liege.de_jure_liege.holder ?= { vw_vassal_receiver_trigger = yes } }
+			primary_title.de_jure_liege.de_jure_liege.holder = { save_scope_as = vw_new_liege }
+		}
+		else_if = {
+			limit = { primary_title.de_jure_liege.de_jure_liege.de_jure_liege.holder ?= { vw_vassal_receiver_trigger = yes } }
+			primary_title.de_jure_liege.de_jure_liege.de_jure_liege.holder = { save_scope_as = vw_new_liege }
+		}
+		if = {
+			limit = { exists = scope:vw_new_liege }
+			root = {
+				create_title_and_vassal_change = {
+					type = granted
+					save_scope_as = vw_liege_change
+					add_claim_on_loss = no
+				}
+				scope:vw_vassal = {
+					change_liege = {
+						liege = scope:vw_new_liege
+						change = scope:vw_liege_change
+					}
+				}
+				resolve_title_and_vassal_change = scope:vw_liege_change
 				scope:vw_new_liege = {
-					has_variable = vw_new_ruler
-					is_alive = yes
-					is_vassal_of = root
-					NOT = { target_is_liege_or_above = scope:vw_vassal }
+					add_opinion = {
+						target = root
+						modifier = granted_vassal
+					}
 				}
-				scope:vw_vassal.liege ?= root
+				change_variable = { name = vw_stat_vassals add = 1 }
 			}
-			create_title_and_vassal_change = {
-				type = granted
-				save_scope_as = vw_liege_change
-				add_claim_on_loss = no
-			}
-			scope:vw_vassal = {
-				change_liege = {
-					liege = scope:vw_new_liege
-					change = scope:vw_liege_change
-				}
-			}
-			resolve_title_and_vassal_change = scope:vw_liege_change
 		}
 	}
+}
+
+# Von oben nach unten, damit zuerst Könige zum neuen Kaiser wandern und dann Herzöge zu ihrem König.
+vw_fix_lieges_effect = {
+	vw_fix_lieges_tier_effect = { TIER = tier_kingdom }
+	vw_fix_lieges_tier_effect = { TIER = tier_duchy }
+	vw_fix_lieges_tier_effect = { TIER = tier_county }
+	vw_fix_lieges_tier_effect = { TIER = tier_barony }
 }
 
 # Abschluss: Regierungsformen setzen, aufräumen. Scope: root.
@@ -648,6 +681,11 @@ vw_finish_effect = {
 		remove_variable = vw_new_ruler
 	}
 	clear_variable_list = vw_new_rulers
+	every_in_list = {
+		variable = vw_processed_list
+		remove_variable = vw_processed
+	}
+	clear_variable_list = vw_processed_list
 	remove_variable = vw_running
 	remove_variable = vw_phase
 }

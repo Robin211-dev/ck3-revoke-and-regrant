@@ -55,6 +55,8 @@ vw_decision_revoke_prisoners = {
 			set_variable = { name = vw_stat_titles value = 0 }
 			set_variable = { name = vw_stat_prisoners value = 0 }
 			set_variable = { name = vw_stat_rulers value = 0 }
+			set_variable = { name = vw_stat_vassals value = 0 }
+			clear_variable_list = vw_processed_list
 			clear_variable_list = vw_pool
 			clear_variable_list = vw_new_rulers
 			vw_build_queue_effect = yes

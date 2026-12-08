@@ -276,3 +276,35 @@ vw_consolidate_here_trigger = {
 		}
 	}
 }
+
+# Direkter Vasall des Spielers, der an einen neuen Lehnsherrn übertragen werden darf. Scope: Vasall.
+vw_transferable_vassal_trigger = {
+	is_imprisoned = no
+	NOR = {
+		root.player_heir ?= this
+		is_spouse_of = root
+		is_councillor_of = root
+		government_has_flag = government_is_holy_order
+		government_has_flag = government_is_mercenary
+		has_character_flag = titles_protected
+	}
+}
+
+# Empfänger eines Vasallen. Scope: möglicher Lehnsherr. scope:vw_vassal = der Vasall.
+vw_vassal_receiver_trigger = {
+	is_alive = yes
+	is_imprisoned = no
+	NOT = { this = root }
+	NOT = { this = scope:vw_vassal }
+	target_is_liege_or_above = root
+	NOT = { target_is_liege_or_above = scope:vw_vassal }
+	highest_held_title_tier > scope:vw_vassal.highest_held_title_tier
+	OR = {
+		has_variable = vw_new_ruler
+		any_liege_or_above = { has_variable = vw_new_ruler }
+	}
+	NOR = {
+		government_has_flag = government_is_holy_order
+		government_has_flag = government_is_mercenary
+	}
+}
