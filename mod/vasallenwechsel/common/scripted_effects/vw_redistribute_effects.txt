@@ -214,6 +214,33 @@ vw_register_ruler_effect = {
 	}
 }
 
+# Meinungsbonus wie in der Vanilla-Interaktion „Titel vergeben“ (stapelbar, 50 Jahre).
+# Scope: egal. $TITLE$ = vergebener Titel, scope:vw_ruler = Empfänger, root = Spieler.
+vw_grant_opinion_effect = {
+	scope:vw_ruler = {
+		if = {
+			limit = { $TITLE$.tier = tier_barony }
+			add_opinion = { target = root modifier = received_title_barony }
+		}
+		else_if = {
+			limit = { $TITLE$.tier = tier_county }
+			add_opinion = { target = root modifier = received_title_county }
+		}
+		else_if = {
+			limit = { $TITLE$.tier = tier_duchy }
+			add_opinion = { target = root modifier = received_title_duchy }
+		}
+		else_if = {
+			limit = { $TITLE$.tier = tier_kingdom }
+			add_opinion = { target = root modifier = received_title_kingdom }
+		}
+		else_if = {
+			limit = { $TITLE$.tier >= tier_empire }
+			add_opinion = { target = root modifier = received_title_empire }
+		}
+	}
+}
+
 # Titel scope:vw_title an scope:vw_ruler geben. Scope: root.
 vw_grant_title_effect = {
 	create_title_and_vassal_change = {
@@ -228,6 +255,7 @@ vw_grant_title_effect = {
 		}
 	}
 	resolve_title_and_vassal_change = scope:vw_grant_change
+	vw_grant_opinion_effect = { TITLE = scope:vw_title }
 	scope:vw_title = {
 		remove_variable = vw_in_pool
 		remove_variable = vw_target_holder
@@ -248,6 +276,7 @@ vw_grant_county_now_effect = {
 		change = scope:vw_county_change
 	}
 	resolve_title_and_vassal_change = scope:vw_county_change
+	vw_grant_opinion_effect = { TITLE = scope:vw_county_now }
 	remove_variable = vw_in_pool
 	remove_variable = vw_target_holder
 	root = { remove_list_variable = { name = vw_pool target = scope:vw_county_now } }
