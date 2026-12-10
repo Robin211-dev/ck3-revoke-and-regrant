@@ -72,6 +72,32 @@ vw_settings.0001 = {
 		trigger_event = vw_settings.0001
 	}
 
+	# Vergabe bis Titelrang
+	option = {
+		name = {
+			trigger = { NOT = { var:vw_grant_max ?= flag:barony } NOT = { var:vw_grant_max ?= flag:county } NOT = { var:vw_grant_max ?= flag:duchy } NOT = { var:vw_grant_max ?= flag:kingdom } }
+			text = vw_settings.opt.grant_max.empire
+		}
+		name = {
+			trigger = { var:vw_grant_max ?= flag:barony }
+			text = vw_settings.opt.grant_max.barony
+		}
+		name = {
+			trigger = { var:vw_grant_max ?= flag:county }
+			text = vw_settings.opt.grant_max.county
+		}
+		name = {
+			trigger = { var:vw_grant_max ?= flag:duchy }
+			text = vw_settings.opt.grant_max.duchy
+		}
+		name = {
+			trigger = { var:vw_grant_max ?= flag:kingdom }
+			text = vw_settings.opt.grant_max.kingdom
+		}
+		vw_cycle_grant_max_effect = yes
+		trigger_event = vw_settings.0001
+	}
+
 	# Struktur
 	option = {
 		name = {

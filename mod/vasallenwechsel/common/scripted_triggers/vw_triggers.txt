@@ -345,6 +345,35 @@ vw_steppe_title_trigger = {
 	}
 }
 
+# Darf dieser Titel nach der Einstellung „Vergabe bis Rang“ neu vergeben werden? Scope: Titel. root = Spieler.
+# Titel darüber bleiben beim Spieler; die Struktur-Bündelung greift dann auf der höchsten vergebenen Stufe.
+vw_grant_tier_allowed_trigger = {
+	OR = {
+		NOR = {
+			root.var:vw_grant_max ?= flag:barony
+			root.var:vw_grant_max ?= flag:county
+			root.var:vw_grant_max ?= flag:duchy
+			root.var:vw_grant_max ?= flag:kingdom
+		}
+		AND = {
+			root.var:vw_grant_max ?= flag:kingdom
+			tier <= tier_kingdom
+		}
+		AND = {
+			root.var:vw_grant_max ?= flag:duchy
+			tier <= tier_duchy
+		}
+		AND = {
+			root.var:vw_grant_max ?= flag:county
+			tier <= tier_county
+		}
+		AND = {
+			root.var:vw_grant_max ?= flag:barony
+			tier = tier_barony
+		}
+	}
+}
+
 # Soll der Inhaber von scope:vw_title alle Pool-Titel darunter bekommen? Scope: root.
 # Herzog-Modus: ab Herzogtum; König-Modus: Herzogtum und Königreich; Kaiser-Modus: bis Kaiserreich.
 # Der höchste vorhandene Titel einer Kette wird zuerst vergeben und markiert alles darunter,

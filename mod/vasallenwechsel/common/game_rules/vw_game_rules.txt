@@ -31,6 +31,16 @@ vw_rule_incl_diarch = {
 	vw_incl_diarch_on = { }
 }
 
+vw_rule_grant_max = {
+	categories = { titles }
+	default = vw_grant_max_empire
+	vw_grant_max_barony = { }
+	vw_grant_max_county = { }
+	vw_grant_max_duchy = { }
+	vw_grant_max_kingdom = { }
+	vw_grant_max_empire = { }
+}
+
 vw_rule_structure = {
 	categories = { titles }
 	default = vw_structure_count

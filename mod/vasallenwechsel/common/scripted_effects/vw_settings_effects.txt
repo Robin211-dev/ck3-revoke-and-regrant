@@ -38,6 +38,24 @@ vw_reset_settings_effect = {
 	else = { set_variable = { name = vw_incl_diarch value = flag:off } }
 
 	if = {
+		limit = { has_game_rule = vw_grant_max_barony }
+		set_variable = { name = vw_grant_max value = flag:barony }
+	}
+	else_if = {
+		limit = { has_game_rule = vw_grant_max_county }
+		set_variable = { name = vw_grant_max value = flag:county }
+	}
+	else_if = {
+		limit = { has_game_rule = vw_grant_max_duchy }
+		set_variable = { name = vw_grant_max value = flag:duchy }
+	}
+	else_if = {
+		limit = { has_game_rule = vw_grant_max_kingdom }
+		set_variable = { name = vw_grant_max value = flag:kingdom }
+	}
+	else = { set_variable = { name = vw_grant_max value = flag:empire } }
+
+	if = {
 		limit = { has_game_rule = vw_structure_duke }
 		set_variable = { name = vw_structure value = flag:duke }
 	}
@@ -235,4 +253,24 @@ vw_cycle_batch_effect = {
 		set_variable = { name = vw_batch value = flag:b50 }
 	}
 	else = { set_variable = { name = vw_batch value = flag:b5 } }
+}
+
+vw_cycle_grant_max_effect = {
+	if = {
+		limit = { var:vw_grant_max ?= flag:barony }
+		set_variable = { name = vw_grant_max value = flag:county }
+	}
+	else_if = {
+		limit = { var:vw_grant_max ?= flag:county }
+		set_variable = { name = vw_grant_max value = flag:duchy }
+	}
+	else_if = {
+		limit = { var:vw_grant_max ?= flag:duchy }
+		set_variable = { name = vw_grant_max value = flag:kingdom }
+	}
+	else_if = {
+		limit = { var:vw_grant_max ?= flag:kingdom }
+		set_variable = { name = vw_grant_max value = flag:empire }
+	}
+	else = { set_variable = { name = vw_grant_max value = flag:barony } }
 }

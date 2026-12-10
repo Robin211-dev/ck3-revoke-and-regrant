@@ -636,6 +636,15 @@ vw_distribute_tier_effect = {
 		save_scope_as = vw_title
 		root = {
 			if = {
+				# Über dem Rang der Einstellung „Vergabe bis Rang“: Titel bleibt beim Spieler
+				limit = {
+					scope:vw_title.holder ?= root
+					scope:vw_title = { NOT = { vw_grant_tier_allowed_trigger = yes } }
+				}
+				vw_keep_title_effect = yes
+				change_variable = { name = vw_stat_kept add = 1 }
+			}
+			else_if = {
 				limit = { scope:vw_title.holder ?= root }
 				if = {
 					limit = { scope:vw_title.tier = tier_barony }

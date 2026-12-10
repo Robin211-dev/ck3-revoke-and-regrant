@@ -15,6 +15,7 @@ Revoke the titles of all imprisoned vassals with one decision and hand the land 
 - **Tyranny is optional:** by default only justified revocations happen. Optionally you accept tyranny and revoke everything.
 - **Regranting:** revoked titles go to new rulers, top-down along the de jure hierarchy. Cities get mayors, temples get bishops.
 - **Structure:** one ruler per county with a duke above, or the duke, king or emperor (hegemon only) receives everything. If the chosen level does not exist, the next lower level is used automatically.
+- **Regrant up to rank:** baronies only, up to count, duke, king or emperor (default). Revoked titles above that rank stay with you; the structure then bundles at the highest rank that is regranted.
 - **Candidates:** your own house, branches of your dynasty or unrelated characters, existing landless courtiers or newly created rulers. Choice favours stewardship, diplomacy and loyalty and avoids risky traits.
 - **Exceptions:** holy orders and mercenaries are never affected. Your co-ruler is excluded by default (setting). Heir, spouses and council members are treated like everyone else; to spare an individual prisoner, use the prison interaction "Spare from expropriation". Titles in your capital county stay with you. Titles whose lands are under siege or occupied are skipped, as in vanilla.
 - **Settings:** game rules set the defaults; the decision "Settings" changes them during the game.
@@ -39,6 +40,7 @@ Entziehe allen eingekerkerten Vasallen mit einer Entscheidung ihre Titel und gib
 - **Tyrannei optional:** Standardmäßig wird nur gerechtfertigt entzogen. Wahlweise nimmst du Tyrannei in Kauf und entziehst alles.
 - **Neuvergabe:** Entzogene Titel gehen von oben nach unten entlang der de-jure-Hierarchie an neue Herrscher. Städte bekommen Bürgermeister, Tempel Bischöfe.
 - **Struktur:** ein Herrscher je Grafschaft mit Herzog darüber, oder Herzog, König bzw. Kaiser (nur als Hegemon) bekommt alles. Gibt es die gewählte Stufe nicht, wird automatisch die nächstniedrigere genommen.
+- **Vergabe bis Rang:** nur Baronien, bis Graf, Herzog, König oder Kaiser (Standard). Entzogene Titel darüber bleiben bei dir; die Struktur bündelt dann auf der höchsten vergebenen Stufe.
 - **Kandidaten:** eigenes Haus, Zweige der Dynastie oder nicht verwandt, bestehende landlose Höflinge oder neu erschaffene Herrscher. Bevorzugt werden Verwaltung, Diplomatie und Loyalität, riskante Eigenschaften werden gemieden.
 - **Ausnahmen:** Orden und Söldner sind nie betroffen. Der Mitregent ist standardmäßig ausgenommen (Einstellung). Erbe, Ehepartner und Ratsmitglieder werden wie alle anderen behandelt; einzelne Gefangene verschonst du über die Gefängnis-Interaktion „Von Enteignung verschonen“. Titel deiner Hauptstadt-Grafschaft bleiben bei dir. Titel, deren Gebiete belagert oder besetzt sind, werden wie in Vanilla übersprungen.
 - **Einstellungen:** Spielregeln legen die Startwerte fest; die Entscheidung „Einstellungen“ ändert sie im laufenden Spiel.
