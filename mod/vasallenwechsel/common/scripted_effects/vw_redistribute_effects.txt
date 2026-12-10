@@ -794,6 +794,18 @@ vw_count_skipped_effect = {
 			root = { change_variable = { name = vw_stat_skip_protected add = 1 } }
 		}
 		else_if = {
+			# Kein Titel entziehbar, weil Gebiete belagert oder besetzt sind
+			limit = {
+				NOT = {
+					any_held_title = {
+						vw_revocable_title_trigger = yes
+						vw_title_free_of_war_trigger = yes
+					}
+				}
+			}
+			root = { change_variable = { name = vw_stat_skip_war add = 1 } }
+		}
+		else_if = {
 			# Indirekter Vasall bei ausgeschalteter Option
 			limit = {
 				NOT = { is_vassal_of = root }

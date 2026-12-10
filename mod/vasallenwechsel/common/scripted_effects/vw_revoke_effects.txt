@@ -185,7 +185,10 @@ vw_revoke_prisoner_effect = {
 		scope:vw_prisoner = {
 			ordered_held_title = {
 				max = 1
-				limit = { vw_revocable_title_trigger = yes }
+				limit = {
+					vw_revocable_title_trigger = yes
+					vw_title_free_of_war_trigger = yes
+				}
 				order_by = tier
 				if = {
 					limit = { tier > tier_barony }
@@ -199,7 +202,10 @@ vw_revoke_prisoner_effect = {
 		limit = { var:vw_scope = flag:all }
 		scope:vw_prisoner = {
 			every_held_title = {
-				limit = { vw_revocable_title_trigger = yes }
+				limit = {
+					vw_revocable_title_trigger = yes
+					vw_title_free_of_war_trigger = yes
+				}
 				add_to_temporary_list = vw_titles_to_take
 			}
 		}

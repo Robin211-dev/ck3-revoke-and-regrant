@@ -30,6 +30,60 @@ vw_revocable_title_trigger = {
 			gdp_is_republic_title_trigger = yes
 		}
 	}
+	# Liege-abhängige Regeln wie im Vanilla-Interaktionsfenster (root = Spieler)
+	holder = { save_temporary_scope_as = vw_title_owner }
+	# Verwaltungsreich: nur der Titel der höchsten Stufe (Amt) ist entziehbar
+	trigger_if = {
+		limit = {
+			root = { government_has_mechanic = administrative }
+			scope:vw_title_owner = { government_has_mechanic = administrative }
+		}
+		tier = scope:vw_title_owner.highest_held_title_tier
+	}
+	# Japan: den zeremoniellen Lehnstitel des eigenen zeremoniellen Lehnsherrn nicht entziehen
+	trigger_if = {
+		limit = {
+			exists = scope:vw_title_owner.house
+			root.ceremonial_liege ?= scope:vw_title_owner
+		}
+		NOT = { root.ceremonial_liege_title ?= this }
+	}
+}
+
+# Kein Gebiet des Titels belagert oder besetzt (fest im Spiel verankerte Sperre
+# für Entzug und Vergabe: REVOKE_TITLE_CANT_GIVE_REASON_UNDER_SIEGE/_OCCUPIED). Scope: Titel.
+# Baronie: ihre Provinz. Grafschaft: alle Provinzen der Grafschaft.
+# Höhere Titel: alle Grafschaften des Titels, die im Reich des Inhabers liegen.
+vw_title_free_of_war_trigger = {
+	trigger_if = {
+		limit = { tier = tier_barony }
+		title_province = { vw_province_free_of_war_trigger = yes }
+	}
+	trigger_else_if = {
+		limit = { tier = tier_county }
+		NOT = { any_county_province = { NOT = { vw_province_free_of_war_trigger = yes } } }
+	}
+	trigger_else = {
+		holder = { save_temporary_scope_as = vw_war_title_owner }
+		NOT = {
+			any_in_de_jure_hierarchy = {
+				tier = tier_county
+				holder ?= {
+					OR = {
+						this = scope:vw_war_title_owner
+						target_is_liege_or_above = scope:vw_war_title_owner
+					}
+				}
+				any_county_province = { NOT = { vw_province_free_of_war_trigger = yes } }
+			}
+		}
+	}
+}
+
+# Provinz weder besetzt noch belagert. Scope: Provinz.
+vw_province_free_of_war_trigger = {
+	is_occupied = no
+	NOT = { any_army_in_location = { is_army_in_siege = yes } }
 }
 
 # Ist der Gefangene ein gültiges Ziel? Scope: Gefangener. $LIEGE$ = Spieler.
@@ -63,7 +117,18 @@ vw_valid_prisoner_trigger = {
 		has_strong_hook = $LIEGE$
 		has_character_flag = titles_protected
 	}
-	any_held_title = { vw_revocable_title_trigger = yes }
+	# Hirten (Nomaden) haben eine eigene Vanilla-Interaktion ohne Titelentzug
+	NOT = { government_has_flag = government_is_herder }
+	# Japan: Vasall, der um ein Hauslehen gebeten hat und noch um Gnade bitten kann
+	NAND = {
+		government_has_flag = government_is_japan_feudal
+		var:petition_liege_house_fief_allowed_flag ?= $LIEGE$
+		ask_for_pardon_available_trigger = { ACTOR = scope:vw_prisoner_temp }
+	}
+	any_held_title = {
+		vw_revocable_title_trigger = yes
+		vw_title_free_of_war_trigger = yes
+	}
 	# Rechtliche Voraussetzungen wie beim Vanilla-Titelentzug
 	vw_revoke_legal_trigger = { LIEGE = $LIEGE$ }
 }
@@ -73,6 +138,8 @@ vw_valid_prisoner_trigger = {
 # Scope: Vasall.
 vw_revoke_legal_trigger = {
 	save_temporary_scope_as = vw_legal_vassal
+	# Kurze Sperre für feindselige Handlungen (z. B. direkt nach Spielstart)
+	$LIEGE$ = { NOT = { has_character_flag = flag_hostile_actions_disabled_delay } }
 	trigger_if = {
 		limit = { highest_held_title_tier = tier_barony }
 		always = yes # Barone dürfen immer enteignet werden
